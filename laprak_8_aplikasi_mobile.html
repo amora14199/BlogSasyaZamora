@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Praktikum 8 Aplikasi Mobile - Portofolio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .laprak-hero {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 120px 0 60px;
+            color: white;
+        }
+
+        .laprak-hero .badge-subject {
+            background-color: #f4a6c1;
+            color: #000;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .laprak-hero h1 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            line-height: 1.3;
+        }
+
+        .laprak-hero .meta-info {
+            opacity: 0.75;
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+
+        .content-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            margin-bottom: 28px;
+        }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #f4a6c1;
+            color: #000;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f4a6c1;
+        }
+
+        .sub-heading {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #333;
+            margin: 20px 0 8px;
+        }
+
+        .content-card p,
+        .content-card li {
+            line-height: 1.85;
+            color: #444;
+            font-size: 0.97rem;
+        }
+
+        .step-box {
+            border-left: 3px solid #f4a6c1;
+            padding: 16px 20px;
+            background: #fff9fb;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .step-box .step-title {
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number-badge {
+            background: #f4a6c1;
+            color: #000;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .code-block {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 10px 0 14px;
+        }
+
+        .code-block .cmd {
+            color: #a6e3a1;
+        }
+
+        .code-block .comment {
+            color: #6c7086;
+        }
+
+        figure.screenshot {
+            background: #f5f5f5;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        figure.screenshot img {
+            max-width: 100%;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            display: block;
+            margin: 0 auto;
+        }
+
+        figcaption {
+            font-size: 0.82rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: #fff0f5;
+            border: 1px solid #f4a6c1;
+            color: #c0547a;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin: 3px 2px;
+        }
+
+        .mvc-card {
+            border: 1px solid #ffe0ec;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #fff9fb;
+            margin-bottom: 14px;
+        }
+
+        .mvc-card .mvc-label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #c0547a;
+            margin-bottom: 6px;
+        }
+
+        .mvc-card code {
+            background: #fce4ec;
+            color: #880e4f;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, #fff0f5, #fff);
+            border: 1px solid #f4a6c1;
+            border-radius: 10px;
+            padding: 22px 26px;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc-list li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .toc-list li:last-child {
+            border-bottom: none;
+        }
+
+        .toc-list a {
+            color: #555;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .toc-list a:hover {
+            color: #f4a6c1;
+        }
+
+        .toc-list .toc-num {
+            color: #f4a6c1;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .back-btn {
+            background-color: #f4a6c1;
+            border-color: #f4a6c1;
+            color: #000;
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 8px 22px;
+        }
+
+        .back-btn:hover {
+            background-color: #e68fb0;
+            border-color: #e68fb0;
+            color: #000;
+        }
+
+
+        .table-lap { font-size: 0.9rem; margin: 12px 0 8px; }
+        .table-lap th { background: #fff0f5; color: #880e4f; border-color: #f4a6c1 !important; }
+        .table-lap td, .table-lap th { vertical-align: middle; border-color: #eee; }
+        .note-box { background: #fff9fb; border: 1px dashed #f4a6c1; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+        figure.screenshot img.tall { max-width: 560px; }
+        figure.screenshot img.phone { max-width: 340px; }
+    
+        @media (max-width: 768px) {
+            .content-card {
+                padding: 24px 20px;
+            }
+            .laprak-hero h1 {
+                font-size: 1.6rem;
+            }
+        }
+
+        .rubric-title {
+            display: flex;
+            align-items: center;
+            background: #fff0f5;
+            border-left: 4px solid #f4a6c1;
+            border-radius: 0 8px 8px 0;
+            color: #880e4f;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 10px 16px;
+            margin: 22px 0 12px;
+        }
+    
+        /* ===== Tambahan laprak 8 ===== */
+        .rubric-title { scroll-margin-top: 90px; }
+        .rubric-title .rubric-pts { margin-left: auto; font-size: 0.75rem; font-weight: 600; background: #f4a6c1; color: #000; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+        .rubric-title .rubric-pts.bonus { background: #e9ecef; color: #555; }
+        .section-heading .rubric-pts { margin-left: auto; font-size: 0.75rem; font-weight: 600; background: #f4a6c1; color: #000; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+        .content-card, .step-box { scroll-margin-top: 90px; }
+
+        /* ukuran gambar seragam */
+        figure.screenshot img { max-width: 100%; }
+        figure.screenshot > a, figure.screenshot > .shot-frame { display: block; width: 100%; max-width: 460px; margin: 0 auto; }
+        figure.screenshot img.fit { width: 100%; height: auto; }
+        figure.screenshot img.narrow { width: auto; max-width: 100%; max-height: 460px; }
+        figure.screenshot > a:has(img.narrow) { width: auto; max-width: 100%; }
+        .shot-frame { max-height: 460px; overflow-y: auto; border: 1px solid #ddd; border-radius: 6px; background: #fff; }
+        .shot-frame a { display: block; }
+        .shot-frame img { width: 100%; height: auto; border: none !important; border-radius: 0 !important; }
+        .zoom-hint { display: block; font-size: 0.74rem; color: #aaa; font-style: normal; margin-top: 2px; }
+
+        .rubric-nav a.tag-pill { text-decoration: none; transition: background .2s; }
+        .rubric-nav a.tag-pill:hover { background: #f4a6c1; color: #000; }
+        .toc-sub { list-style: none; padding: 4px 0 0 20px; margin: 0; }
+        .toc-sub li { padding: 2px 0; border-bottom: none !important; }
+        .toc-sub a { font-size: 0.8rem !important; color: #888 !important; }
+        .toc-sub a:hover { color: #f4a6c1 !important; }
+        .content-card ol li { margin-bottom: 6px; }
+        </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center fw-semibold" href="index.html">
+            <img src="images/logo.jpeg" alt="Logo" width="32" height="32" class="me-2 rounded">
+            Portfolio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link fw-medium" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link active fw-medium" href="portfolio.html">Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="laprak-hero">
+    <div class="container">
+        <a href="portfolio.html" class="text-decoration-none text-light opacity-75 d-inline-flex align-items-center gap-2 mb-3" style="font-size:0.88rem;">
+            ← Kembali ke Portfolio
+        </a>
+        <div class="badge-subject">Praktikum Aplikasi Mobile</div>
+        <h1>Laporan Praktikum 8<br>HTTP Request dan Integrasi API pada Aplikasi ResepKu</h1>
+        <p class="meta-info">
+            Sasya Zamora &nbsp;·&nbsp; 2411533014 &nbsp;·&nbsp; Informatika – Universitas Andalas &nbsp;·&nbsp; 2026/2027
+        </p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- TABLE OF CONTENTS (sidebar) -->
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="content-card sticky-top" style="top: 90px;">
+                <h6 class="fw-bold mb-3" style="color:#c0547a;">Daftar Isi</h6>
+                <ul class="toc-list">
+                    <li><a href="#pendahuluan"><span class="toc-num">1.</span> Pendahuluan</a></li>
+                    <li><a href="#tujuan"><span class="toc-num">2.</span> Tujuan Praktikum</a></li>
+                    <li><a href="#alat"><span class="toc-num">3.</span> Alat &amp; Lingkungan</a></li>
+                    <li><a href="#langkah"><span class="toc-num">4.</span> Langkah Pengerjaan</a>
+                        <ul class="toc-sub">
+                            <li><a href="#rubrik-a1">Tabel Langkah A.1</a></li>
+                            <li><a href="#rubrik-cp1">Checkpoint 1</a></li>
+                            <li><a href="#rubrik-cp2">Checkpoint 2</a></li>
+                            <li><a href="#rubrik-cp3">Checkpoint 3</a></li>
+                            <li><a href="#rubrik-d1">Tabel uji D.1</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#analisis"><span class="toc-num">5.</span> Pertanyaan Analisis</a></li>
+                    <li><a href="#latihan"><span class="toc-num">6.</span> Latihan</a>
+                        <ul class="toc-sub">
+                            <li><a href="#rubrik-l1">Latihan 1 — pencarian</a></li>
+                            <li><a href="#rubrik-l2">Latihan 2 — PUT dan DELETE</a></li>
+                            <li><a href="#rubrik-l3">Latihan 3 (Bonus)</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#kesimpulan"><span class="toc-num">7.</span> Kesimpulan</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="col-lg-9">
+
+            <!-- PINTASAN RUBRIK PENILAIAN -->
+            <div class="content-card rubric-nav" id="penilaian">
+                <h6 class="fw-bold mb-2" style="color:#c0547a;">Pintasan Rubrik Penilaian</h6>
+                <p class="mb-2" style="font-size:0.9rem;">Klik untuk langsung menuju bagian laporan yang dinilai:</p>
+                <a class="tag-pill" href="#rubrik-a1">Tabel Langkah A.1 · 5 poin</a>
+                <a class="tag-pill" href="#rubrik-cp1">Checkpoint 1 (data dari server) · 15 poin</a>
+                <a class="tag-pill" href="#rubrik-cp2">Checkpoint 2 (error state dan refresh) · 10 poin</a>
+                <a class="tag-pill" href="#rubrik-cp3">Checkpoint 3 (POST) · 10 poin</a>
+                <a class="tag-pill" href="#rubrik-d1">Tabel uji Langkah D.1 · 10 poin</a>
+                <a class="tag-pill" href="#analisis">Pertanyaan analisis · 20 poin</a>
+                <a class="tag-pill" href="#rubrik-l1">Latihan 1 — pencarian · 15 poin</a>
+                <a class="tag-pill" href="#rubrik-l2">Latihan 2 — PUT dan DELETE · 15 poin</a>
+            </div>
+
+<!-- 1. Pendahuluan -->
+<div class="content-card" id="pendahuluan">
+<div class="section-heading">
+<span class="section-number">1</span> Pendahuluan
+</div>
+<p>Sampai Modul 7, aplikasi ResepKu hanya memiliki 6 resep yang ditulis langsung di dalam kode. Data seperti ini tidak mewakili aplikasi mobile yang sesungguhnya, karena data aplikasi nyata hampir selalu berasal dari server. Mengambil data dari server membawa persoalan baru: prosesnya berjalan secara asynchronous sehingga ada waktu tunggu yang harus ditampilkan sebagai loading state, dan prosesnya bisa gagal karena koneksi terputus atau server bermasalah sehingga perlu error state.</p>
+<p>Pertanyaan yang dijawab modul ini adalah bagaimana mengambil 50 resep dari server, menampilkan loading dan error dengan benar, lalu mengirim resep baru ke server. Server yang dipakai adalah <code>dummyjson.com/recipes</code>, yaitu REST API gratis untuk latihan. Karena Modul 6 dan 7 sudah memisahkan data dari tampilan, perubahan terbesar ada pada sumber data, sedangkan list, grid, kartu, dan fitur favorit tetap dipakai.</p>
+<p>Pada praktikum ini saya melanjutkan project ResepKu dari Modul 7. Saya membaca struktur respons JSON dan menambahkan factory <code>fromJson</code> pada model Recipe, membuat class <code>RecipeService</code> dengan package http untuk request GET, menampilkan data dengan <code>FutureBuilder</code> lengkap dengan loading state, error state, tombol “Coba lagi”, dan pull-to-refresh, lalu membuat form <code>AddRecipePage</code> untuk mengirim resep baru dengan request POST. Data dummy dihapus sehingga seluruh resep berasal dari server. Pada bagian latihan saya menambahkan pencarian resep, menu ubah dan hapus resep (PUT dan DELETE), serta unit test tanpa internet dengan <code>MockClient</code>.</p>
+</div>
+
+<!-- 2. Tujuan Praktikum -->
+<div class="content-card" id="tujuan">
+<div class="section-heading">
+<span class="section-number">2</span> Tujuan Praktikum
+</div>
+<ul class="mt-2">
+<li>Membaca struktur respons JSON dari REST API dan membuat factory <code>fromJson</code> untuk model Recipe.</li>
+<li>Melakukan request GET dengan package http di dalam sebuah class service.</li>
+<li>Menampilkan data dengan <code>FutureBuilder</code> lengkap dengan loading state, error state, tombol coba lagi, dan pull-to-refresh.</li>
+<li>Mengirim data baru dengan request POST dari sebuah form, lalu menangani hasilnya.</li>
+</ul>
+</div>
+
+<!-- 3. Alat &amp; Lingkungan -->
+<div class="content-card" id="alat">
+<div class="section-heading">
+<span class="section-number">3</span> Alat &amp; Lingkungan
+</div>
+<ul class="mt-2">
+<li><strong>Flutter SDK</strong> versi stable</li>
+<li><strong>VS Code</strong> dengan extension Flutter</li>
+<li><strong>Project resepku</strong> dari Modul 7 (dilanjutkan, bukan project baru)</li>
+<li><strong>Package http</strong> dari <code>pub.dev</code>, dipasang dengan <code>flutter pub add http</code></li>
+<li><strong>Koneksi internet</strong>, karena data dan foto resep diambil dari <code>dummyjson.com</code>. Aplikasi dijalankan dengan <code>flutter run</code> pada target Microsoft Edge (localhost), sedangkan respons API dibaca di browser</li>
+</ul>
+<p>Endpoint dummyjson yang dipakai dalam praktikum ini adalah sebagai berikut.</p>
+<div class="table-responsive">
+<table class="table table-bordered table-lap"><thead><tr><th>Method</th><th>Endpoint</th><th>Dipakai pada</th></tr></thead><tbody><tr><td>GET</td><td><code>/recipes?limit=50</code></td><td>Daftar resep (Bagian B)</td></tr><tr><td>GET</td><td><code>/recipes/search?q=…</code></td><td>Pencarian resep (Latihan 1)</td></tr><tr><td>POST</td><td><code>/recipes/add</code></td><td>Menambah resep (Bagian C)</td></tr><tr><td>PUT</td><td><code>/recipes/{id}</code></td><td>Mengubah nama resep (Latihan 2)</td></tr><tr><td>DELETE</td><td><code>/recipes/{id}</code></td><td>Menghapus resep (Latihan 2)</td></tr></tbody></table>
+</div>
+<div class="note-box">POST, PUT, dan DELETE pada dummyjson hanya simulasi: server mengkembalikan respons seolah-olah data berubah, tetapi data sebenarnya tidak berubah.</div>
+</div>
+
+<!-- 4. Langkah-Langkah Pengerjaan -->
+<div class="content-card" id="langkah">
+<div class="section-heading">
+<span class="section-number">4</span> Langkah-Langkah Pengerjaan
+</div>
+<div class="sub-heading mt-4">Bagian A: Mengenal API dan Model fromJson</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">1</span>
+Membaca respons API di browser
+</div>
+<div class="rubric-title" id="rubrik-a1"><span>Tabel Langkah A.1</span><span class="rubric-pts">5 poin</span></div>
+<p>Saya membuka <code>https://dummyjson.com/recipes?limit=2</code> di browser. Objek terluar memiliki key <code>recipes</code> yang berisi array, ditambah key <code>total</code>, <code>skip</code>, dan <code>limit</code>. Setiap elemen array adalah satu resep dengan field <code>id</code>, <code>name</code>, <code>ingredients</code>, <code>instructions</code>, <code>prepTimeMinutes</code>, <code>cookTimeMinutes</code>, <code>servings</code>, <code>difficulty</code>, <code>cuisine</code>, <code>caloriesPerServing</code>, <code>tags</code>, <code>userId</code>, <code>image</code>, <code>rating</code>, <code>reviewCount</code>, dan <code>mealType</code>. Hasil pengamatan saya tuliskan pada tabel berikut.</p>
+<div class="table-responsive">
+<table class="table table-bordered table-lap"><thead><tr><th>Pertanyaan</th><th>Jawaban</th></tr></thead><tbody><tr><td>Nilai total</td><td><strong>50</strong>, yaitu jumlah seluruh resep di server. Karena memakai limit=2, hanya 2 resep yang dikirim pada respons ini (skip bernilai 0).</td></tr><tr><td>Key yang berisi daftar resep</td><td><strong>recipes</strong></td></tr><tr><td>Tipe nilai rating pada resep pertama</td><td><strong><code>double</code></strong>: resep pertama (Classic Margherita Pizza) memiliki rating 4.6. JSON tidak membedakan 5 dan 5.0, sehingga rating tanpa pecahan bisa terbaca sebagai <code>int</code>.</td></tr><tr><td>Tiga key resep yang belum ada di model Recipe Modul 7</td><td><strong>instructions</strong>, <strong>tags</strong>, dan <strong><code>mealType</code></strong>. Key <code>userId</code> dan <code>reviewCount</code> juga belum ada di model, tetapi tidak dipakai aplikasi.</td></tr></tbody></table>
+</div>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">2</span>
+Memasang package http
+</div>
+<p>Package http dipasang dengan perintah <code>flutter pub add http</code>. Perintah ini menambahkan baris http ke dependencies di <code>pubspec.yaml</code> dan mengunduh package tersebut.</p>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">3</span>
+Model Recipe dengan fromJson
+</div>
+<p>Isi <code>lib/models/recipe.dart</code> saya ganti. Ada dua perubahan. Pertama, field baru <code>instructions</code> bertipe <code>List&lt;String&gt;</code> untuk langkah memasak, dengan nilai bawaan <code>const []</code> sehingga kode lama yang tidak mengisinya tetap berjalan. Kedua, factory <code>Recipe.fromJson</code> yang membuat Recipe dari satu objek JSON (Map hasil <code>jsonDecode</code>).</p>
+<p>Di dalam <code>fromJson</code>, setiap nilai diambil dengan key yang sama persis dengan JSON, lalu di-cast ke tipe yang diharapkan. Field opsional seperti cuisine memakai pola <code>as String? ?? &#x27;-&#x27;</code> sehingga jika key tidak ada, nilai bawaan dipakai dan aplikasi tidak crash. Pola ini dibutuhkan pada Bagian C karena respons POST hanya berisi sebagian field. Untuk rating, nilai diambil sebagai <code>num</code> lalu diubah dengan <code>toDouble()</code>, karena rating 5 terbaca sebagai <code>int</code> dan cast langsung ke <code>double</code> akan gagal. Array JSON terbaca sebagai <code>List&lt;dynamic&gt;</code>, sehingga diubah menjadi <code>List&lt;String&gt;</code> dengan <code>List&lt;String&gt;.from</code>.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/1%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/1%20p8.png" alt="Gambar 1. Kode lib/models/recipe.dart dengan field instructions dan factory Recipe.fromJson" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 1. Kode lib/models/recipe.dart dengan field instructions dan factory Recipe.fromJson <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">4</span>
+Menghapus data dummy
+</div>
+<p>File <code>lib/data/dummy_recipes.dart</code> beserta folder data saya hapus. VS Code menampilkan error merah di <code>home_page.dart</code> karena <code>dummyRecipes</code> tidak ada lagi. Error ini wajar dan hilang setelah Bagian B selesai. Gambar 2 memperlihatkan struktur folder lib setelah perubahan: folder data sudah tidak ada, sedangkan folder services, <code>error_view.dart</code>, dan <code>add_recipe_page.dart</code> (bertanda U) bertambah.</p>
+<figure class="screenshot">
+<a href="./images/2%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/2%20p8.png" alt="Gambar 2. Struktur folder project resepku: folder data sudah dihapus, folder services dan file baru ditambahkan" class="fit" loading="lazy"></a>
+<figcaption>Gambar 2. Struktur folder project resepku: folder data sudah dihapus, folder services dan file baru ditambahkan <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="sub-heading mt-4">Bagian B: RecipeService dan FutureBuilder</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">1</span>
+Membuat RecipeService
+</div>
+<p>Semua komunikasi dengan server saya letakkan di satu class, yaitu <code>RecipeService</code> pada <code>lib/services/recipe_service.dart</code>, sehingga widget tidak memanggil http secara langsung. Konstruktornya menerima <code>http.Client?</code> opsional agar client bisa diganti dari luar, yang dimanfaatkan saat pengujian dengan <code>MockClient</code> (Latihan 3). Base URL dan timeout 10 detik disimpan sebagai konstanta.</p>
+<p>Method <code>fetchRecipes</code> memanggil GET <code>/recipes?limit=50</code> dengan timeout, memeriksa status dengan <code>_checkStatus</code>, men-decode body dengan <code>jsonDecode</code>, mengambil daftar dari key <code>recipes</code> (sesuai pengamatan pada Bagian A), lalu mengubah setiap item menjadi Recipe lewat <code>fromJson</code>. Method <code>_checkStatus</code> melempar <code>RecipeServiceException</code> jika status bukan 2xx, sehingga <code>FutureBuilder</code> masuk ke error state. Method <code>close()</code> menutup koneksi client ketika service tidak dipakai lagi.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/3%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/3%20p8.png" alt="Gambar 3. Kode lib/services/recipe_service.dart (RecipeService dan RecipeServiceException)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 3. Kode lib/services/recipe_service.dart (RecipeService dan RecipeServiceException) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">2</span>
+Mendaftarkan RecipeService sebagai Provider
+</div>
+<p>Di <code>lib/main.dart</code>, <code>RecipeService</code> didaftarkan dengan Provider biasa, bukan <code>ChangeNotifierProvider</code>, karena service tidak menyimpan state yang berubah sehingga tidak perlu <code>notifyListeners</code>. Parameter dispose memanggil <code>service.close()</code>. <code>FavoriteProvider</code> dan <code>ThemeProvider</code> (Latihan 1 Modul 6) tetap didaftarkan, begitu juga footer identitas dari Modul 6. Setelah mengubah <code>main.dart</code> saya melakukan hot restart, bukan hot reload, karena hot reload tidak menjalankan ulang <code>main()</code>.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/4%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/4%20p8.png" alt="Gambar 4. Kode lib/main.dart dengan RecipeService sebagai Provider" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 4. Kode lib/main.dart dengan RecipeService sebagai Provider <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">3</span>
+Widget ErrorView
+</div>
+<p><code>ErrorView</code> pada <code>lib/widgets/error_view.dart</code> adalah widget untuk error state yang dapat dipakai di beberapa halaman. Widget ini menampilkan ikon <code>wifi_off</code>, pesan error, dan <code>FilledButton.icon</code> berlabel “Coba lagi” yang memanggil callback <code>onRetry</code>.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/5%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/5%20p8.png" alt="Gambar 5. Kode lib/widgets/error_view.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 5. Kode lib/widgets/error_view.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">4</span>
+HomePage dengan FutureBuilder
+</div>
+<p>Isi <code>lib/pages/home_page.dart</code> saya ganti. <code>Future&lt;List&lt;Recipe&gt;&gt;</code> disimpan di field <code>_recipesFuture</code> dan dibuat sekali di <code>initState</code> dengan <code>context.read&lt;RecipeService&gt;()</code>.<code>fetchRecipes()</code>. Method <code>_reload()</code> membuat Future baru di dalam <code>setState</code>, dipakai oleh tombol “Coba lagi” dan pull-to-refresh, sedangkan <code>_refresh()</code> membungkusnya agar <code>RefreshIndicator</code> mendapat Future yang bisa ditunggu.</p>
+<p><code>FutureBuilder</code> menangani tiga keadaan. Jika <code>connectionState</code> masih waiting dan belum ada data, tampil <code>CircularProgressIndicator</code>; kondisi !<code>hasData</code> membuat daftar lama tetap tampil saat refresh. Jika <code>snapshot.hasError</code>, tampil <code>ErrorView</code> dengan pesan “Gagal memuat resep.” diikuti isi error. Selain itu data ditampilkan di dalam <code>RefreshIndicator</code> sebagai list atau grid, dan jika kosong tampil “Belum ada resep.”. Fungsi <code>_buildList</code> dan <code>_buildGrid</code> kini menerima data sebagai parameter, bukan membaca <code>dummyRecipes</code>.</p>
+<p>Future sengaja tidak dibuat di <code>build()</code>. Setiap kali tombol grid ditekan, <code>setState</code> memanggil build; jika <code>future: fetchRecipes()</code> ditulis di build, request akan terkirim ulang dan indikator loading muncul lagi setiap tombol ditekan.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/6%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/6%20p8.png" alt="Gambar 6. Kode home_page.dart bagian 1: state, initState, _reload, dan _refresh" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 6. Kode home_page.dart bagian 1: state, initState, _reload, dan _refresh <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/7%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/7%20p8.png" alt="Gambar 7. Kode home_page.dart bagian 2: FutureBuilder pada build, _buildList, dan _buildGrid" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 7. Kode home_page.dart bagian 2: FutureBuilder pada build, _buildList, dan _buildGrid <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">5</span>
+Langkah memasak di halaman detail
+</div>
+<p>Data dari server memiliki instructions, jadi di <code>detail_page.dart</code> saya menambahkan bagian “Langkah” tepat setelah perulangan for yang menampilkan bahan. Setiap langkah ditampilkan sebagai <code>ListTile</code> dengan <code>CircleAvatar</code> berisi nomor (index + 1). Perulangannya memakai record Dart 3, yaitu <code>for (final (index, step) in recipe.instructions.indexed)</code>, yang menghasilkan pasangan (index, nilai).</p>
+<figure class="screenshot">
+<a href="./images/8%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/8%20p8.png" alt="Gambar 8. Kode bagian Langkah pada detail_page.dart" class="fit" loading="lazy"></a>
+<figcaption>Gambar 8. Kode bagian Langkah pada detail_page.dart <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<p>Aplikasi kemudian dijalankan. Indikator loading tampil sebentar, lalu 50 resep dari server muncul.</p>
+<div class="rubric-title" id="rubrik-cp1"><span>Checkpoint 1 (data dari server)</span><span class="rubric-pts">15 poin</span></div>
+<p>Indikator loading (Gambar 9), Home dengan resep dari server (Gambar 10), dan halaman Detail yang menampilkan bagian Langkah (Gambar 11). Resep seperti Caprese Bruschetta, Teriyaki Chicken Stir-Fry, dan Pesto Pasta with Cherry Tomatoes pada Gambar 10 tidak ada di 6 resep dummy sebelumnya. Footer NIM dan nama tampil pada setiap screenshot.</p>
+<figure class="screenshot">
+<a href="./images/9%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/9%20p8.png" alt="Gambar 9. Checkpoint 1: indikator loading saat resep diambil dari server" class="fit" loading="lazy"></a>
+<figcaption>Gambar 9. Checkpoint 1: indikator loading saat resep diambil dari server <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/10%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/10%20p8.png" alt="Gambar 10. Checkpoint 1: Home dengan resep dari server" class="fit" loading="lazy"></a>
+<figcaption>Gambar 10. Checkpoint 1: Home dengan resep dari server <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/11%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/11%20p8.png" alt="Gambar 11. Checkpoint 1: halaman Detail Korean Bibimbap dengan bagian Langkah" class="fit" loading="lazy"></a>
+<figcaption>Gambar 11. Checkpoint 1: halaman Detail Korean Bibimbap dengan bagian Langkah <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<p>Saya juga mencoba tombol grid setelah data dimuat. Resep tampil sebagai kartu dua kolom tanpa memunculkan indikator loading baru (Gambar 12), dan ikon tombol berganti menjadi ikon list dengan tooltip “Tampilan list”.</p>
+<figure class="screenshot">
+<a href="./images/12%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/12%20p8.png" alt="Gambar 12. Home mode grid dengan data dari server" class="fit" loading="lazy"></a>
+<figcaption>Gambar 12. Home mode grid dengan data dari server <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">6</span>
+Menguji error state dan refresh
+</div>
+<p>Untuk menguji error state, saya memutus koneksi internet lalu melakukan hot restart. <code>ErrorView</code> tampil dengan ikon <code>wifi_off</code>, pesan “Gagal memuat resep.” beserta isi error (<code>ClientException: Failed to fetch</code> untuk <code>https://dummyjson.com/recipes?limit=50</code>), dan tombol “Coba lagi”. Setelah koneksi disambungkan kembali, tombol “Coba lagi” memuat ulang data dan daftar resep tampil kembali. Pada daftar yang sudah tampil, saya menarik daftar ke bawah (pull-to-refresh): indikator berputar di atas daftar, sementara daftar lama tetap terlihat.</p>
+<div class="rubric-title" id="rubrik-cp2"><span>Checkpoint 2 (error state dan refresh)</span><span class="rubric-pts">10 poin</span></div>
+<p><code>ErrorView</code> saat koneksi terputus (Gambar 13) dan pull-to-refresh yang sedang berjalan (Gambar 14).</p>
+<figure class="screenshot">
+<a href="./images/13%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/13%20p8.png" alt="Gambar 13. Checkpoint 2: ErrorView saat koneksi terputus, lengkap dengan tombol Coba lagi" class="fit" loading="lazy"></a>
+<figcaption>Gambar 13. Checkpoint 2: ErrorView saat koneksi terputus, lengkap dengan tombol Coba lagi <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/14%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/14%20p8.png" alt="Gambar 14. Checkpoint 2: pull-to-refresh sedang berjalan, daftar lama tetap terlihat" class="narrow" loading="lazy"></a>
+<figcaption>Gambar 14. Checkpoint 2: pull-to-refresh sedang berjalan, daftar lama tetap terlihat <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="sub-heading mt-4">Bagian C: Mengirim Resep Baru (POST)</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">1</span>
+Method addRecipe
+</div>
+<p>Di <code>recipe_service.dart</code> saya menambahkan method <code>addRecipe</code> yang menerima name, cuisine, dan <code>cookTimeMinutes</code>. Method ini mengirim POST ke <code>/recipes/add</code> dengan header <code>Content-Type: application/json</code> agar server tahu body berisi JSON. Body dibuat dengan <code>jsonEncode</code>, yaitu kebalikan <code>jsonDecode</code>: Map Dart diubah menjadi teks JSON. Respons diperiksa dengan <code>_checkStatus</code> lalu diubah menjadi Recipe dengan <code>fromJson</code>. Server mengkembalikan resep yang dikirim beserta id baru, dan field yang tidak dikirim diisi nilai bawaan oleh <code>fromJson</code>.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/15%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/15%20p8.png" alt="Gambar 15. Kode method addRecipe pada recipe_service.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 15. Kode method addRecipe pada recipe_service.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">2</span>
+Halaman form AddRecipePage
+</div>
+<p>Form dibuat di <code>lib/pages/add_recipe_page.dart</code> sebagai <code>StatefulWidget</code> dengan tiga <code>TextFormField</code>: nama resep, cuisine, dan waktu memasak (keyboard angka). <code>GlobalKey&lt;FormState&gt;</code> dipakai untuk memanggil <code>validate()</code> pada semua isian sekaligus. Validator <code>_required</code> mengkembalikan “Wajib diisi” untuk isian kosong, sedangkan validator waktu memasak meminta angka lebih dari 0.</p>
+<p>Pada <code>_save()</code>, selama request berjalan variabel <code>_saving</code> bernilai <code>true</code> sehingga tombol Simpan dinonaktifkan dan menampilkan indikator kecil agar tidak terkirim dua kali. Service diambil dengan <code>context.read</code> sebelum await supaya context tidak dipakai setelah menunggu. Setelah await, <code>if (!mounted) return;</code> memastikan halaman belum ditutup. Jika berhasil, <code>Navigator.pop(context, created)</code> menutup form sambil mengkembalikan resep hasil POST ke <code>HomePage</code>; jika gagal, <code>SnackBar</code> “Gagal menyimpan” ditampilkan. Ketiga <code>TextEditingController</code> di-dispose agar tidak terjadi memory leak.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/16%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/16%20p8.png" alt="Gambar 16. Kode add_recipe_page.dart bagian 1: state dan method _save" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 16. Kode add_recipe_page.dart bagian 1: state dan method _save <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/17%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/17%20p8.png" alt="Gambar 17. Kode add_recipe_page.dart bagian 2: tampilan form pada build" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 17. Kode add_recipe_page.dart bagian 2: tampilan form pada build <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">3</span>
+Tombol tambah di HomePage
+</div>
+<p>Di <code>home_page.dart</code> saya menambahkan import <code>add_recipe_page.dart</code>, method <code>_openAddPage</code>, dan <code>FloatingActionButton</code> berikon + pada Scaffold. Method <code>_openAddPage</code> membuka form dengan <code>Navigator.push&lt;Recipe&gt;</code>, menunggu hasilnya, lalu jika ada resep yang dikembalikan menampilkan <code>SnackBar</code> berisi nama dan id dari server.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/18%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/18%20p8.png" alt="Gambar 18. Kode tambahan home_page.dart: method _openAddPage dan FloatingActionButton" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 18. Kode tambahan home_page.dart: method _openAddPage dan FloatingActionButton <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">4</span>
+Mencoba POST
+</div>
+<p>Saat tombol Simpan ditekan dengan form kosong, pesan “Wajib diisi” muncul pada nama resep dan cuisine, serta “Isi dengan angka lebih dari 0” pada waktu memasak, dan tidak ada request yang dikirim. Setelah itu saya mengisi nama Rendang, cuisine Indonesian, dan waktu 180, lalu menekan Simpan. Form tertutup dan <code>SnackBar</code> menampilkan resep “Rendang” diterima server dengan id 51, yaitu id berikutnya setelah 50 resep yang ada. Karena dummyjson hanya menyimulasikan penyimpanan, Rendang tidak akan muncul pada daftar setelah dimuat ulang.</p>
+<div class="rubric-title" id="rubrik-cp3"><span>Checkpoint 3 (POST)</span><span class="rubric-pts">10 poin</span></div>
+<p>Form dengan pesan validasi (Gambar 19) dan <code>SnackBar</code> berisi id dari server setelah resep dikirim (Gambar 20).</p>
+<figure class="screenshot">
+<a href="./images/19%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/19%20p8.png" alt="Gambar 19. Checkpoint 3: form Tambah Resep dengan pesan validasi" class="fit" loading="lazy"></a>
+<figcaption>Gambar 19. Checkpoint 3: form Tambah Resep dengan pesan validasi <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/20%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/20%20p8.png" alt="Gambar 20. Checkpoint 3: SnackBar berisi id 51 dari server setelah resep Rendang dikirim" class="fit" loading="lazy"></a>
+<figcaption>Gambar 20. Checkpoint 3: SnackBar berisi id 51 dari server setelah resep Rendang dikirim <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="sub-heading mt-4">Bagian D: Pengujian</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">1</span>
+Menguji aplikasi
+</div>
+<div class="rubric-title" id="rubrik-d1"><span>Tabel uji Langkah D.1</span><span class="rubric-pts">10 poin</span></div>
+<p>Aplikasi dihentikan lalu dijalankan kembali, kemudian tujuh skenario berikut diuji.</p>
+<div class="table-responsive">
+<table class="table table-bordered table-lap"><thead><tr><th>No</th><th>Skenario</th><th>Hasil yang diharapkan</th><th>Sesuai?</th><th>Bukti</th></tr></thead><tbody><tr><td>1</td><td>Buka aplikasi</td><td>Indikator loading, lalu 50 resep dari server</td><td>✔</td><td>Gambar 9 dan 10</td></tr><tr><td>2</td><td>Tandai dua resep sebagai favorit, lalu tarik untuk refresh</td><td>Ikon hati kedua resep tetap merah dan badge tetap 2</td><td>✔</td><td>Pertanyaan analisis 1</td></tr><tr><td>3</td><td>Tekan tombol grid, lalu kembali ke list</td><td>Tidak ada indikator loading baru</td><td>✔</td><td>Gambar 12</td></tr><tr><td>4</td><td>Buka detail salah satu resep</td><td>Foto, porsi, bahan, dan langkah memasak tampil</td><td>✔</td><td>Gambar 11</td></tr><tr><td>5</td><td>Putus koneksi, lalu hot restart</td><td><code>ErrorView</code> dengan tombol “Coba lagi”</td><td>✔</td><td>Gambar 13</td></tr><tr><td>6</td><td>Sambungkan koneksi, tekan “Coba lagi”</td><td>Daftar resep tampil kembali</td><td>✔</td><td>Gambar 10</td></tr><tr><td>7</td><td>Kirim resep baru melalui tombol +</td><td><code>SnackBar</code> berisi id dari server</td><td>✔</td><td>Gambar 20</td></tr></tbody></table>
+</div>
+<p>Ketujuh skenario berjalan sesuai harapan.</p>
+</div>
+</div>
+
+<!-- 5. Pertanyaan Analisis -->
+<div class="content-card" id="analisis">
+<div class="section-heading">
+<span class="section-number">5</span> Pertanyaan Analisis<span class="rubric-pts ms-auto">20 poin</span>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">1. Pada skenario 2, setiap refresh membuat objek Recipe yang baru dari JSON. Mengapa status favorit tetap benar?</div>
+<p class="mb-0">Setiap refresh memang menghasilkan objek Recipe baru, sehingga objek lama dan objek baru bukan objek yang sama di memory. Namun <code>FavoriteProvider</code> tidak mengenali favorit lewat identitas objek, melainkan lewat id resep yang dibandingkan dengan daftar favorit. Id sebuah resep selalu sama setiap kali JSON-nya di-decode, jadi <code>isFavorite(recipe)</code> tetap bernilai <code>true</code> untuk resep yang sama walaupun objeknya baru. Karena state favorit juga disimpan di Provider, bukan di dalam widget atau di dalam objek Recipe, state itu tidak ikut hilang ketika daftar dibangun ulang. Itulah sebabnya ikon hati tetap merah dan badge tetap menunjukkan jumlah yang sama.</p>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">2. Pada skenario 3, mengapa menekan tombol grid tidak memunculkan indikator loading? Apa yang terjadi jika future ditulis langsung di dalam <code>build()</code>?</div>
+<p class="mb-0">Future dibuat sekali di <code>initState</code> dan disimpan di <code>_recipesFuture</code>. Menekan tombol grid hanya mengubah <code>_isGrid</code> lewat <code>setState</code>, sehingga <code>build()</code> dipanggil lagi, tetapi <code>FutureBuilder</code> menerima Future yang sama persis dengan sebelumnya. Future itu sudah selesai dan menyimpan data, jadi <code>FutureBuilder</code> langsung menampilkan data tanpa melewati keadaan waiting. Jika <code>future: fetchRecipes()</code> ditulis langsung di <code>build()</code>, setiap panggilan build menciptakan Future baru. <code>FutureBuilder</code> akan kembali ke keadaan waiting dan mengirim request ke server lagi, sehingga indikator loading muncul setiap kali tombol ditekan, dan hal yang sama terjadi pada setiap rebuild lain seperti saat layar diputar atau tema diganti. Akibatnya jaringan terpakai sia-sia dan tampilan berkedip.</p>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">3. <code>HomePage</code> tidak memanggil <code>http.get</code> secara langsung, melainkan melalui <code>RecipeService</code>. Sebutkan dua keuntungan cara ini.</div>
+<p class="mb-0">Keuntungan pertama adalah pemisahan tanggung jawab dan kemudahan perawatan. Alamat server, timeout, pemeriksaan status, dan pengubahan JSON menjadi Recipe berada di satu tempat, sehingga jika URL atau cara parsing berubah cukup satu file yang diubah, dan service yang sama dapat dipakai ulang oleh <code>HomePage</code>, <code>SearchPage</code>, <code>AddRecipePage</code>, dan halaman detail. Widget hanya mengurus tampilan. Keuntungan kedua adalah kemudahan pengujian. Karena <code>http.Client</code> dapat diganti lewat konstruktor, <code>RecipeService</code> dapat diuji dengan <code>MockClient</code> tanpa internet, seperti pada Latihan 3.</p>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">4. Setelah POST berhasil, server memberi id baru, tetapi resep tidak muncul saat daftar dimuat ulang. Jelaskan penyebabnya, dan bagaimana aplikasi dengan server sungguhan biasanya menampilkan data yang baru ditambahkan.</div>
+<p class="mb-0">Penyebabnya adalah dummyjson hanya menyimulasikan penyimpanan. Server menerima data, membuat respons seolah-olah resep sudah tersimpan lengkap dengan id baru (id 51 pada percobaan saya), tetapi tidak menuliskannya ke penyimpanan. Karena itu GET <code>/recipes?limit=50</code> selalu mengkembalikan 50 resep yang sama. Pada server sungguhan, resep disimpan di database sehingga muncul pada permintaan GET berikutnya. Aplikasi biasanya menampilkannya dengan memuat ulang daftar dari server setelah POST berhasil, misalnya memanggil <code>_reload()</code>, atau dengan memasukkan resep yang dikembalikan server ke daftar lokal agar langsung tampil tanpa menunggu request GET baru.</p>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">5. Di <code>AddRecipePage</code> terdapat <code>if (!mounted) return;</code> setelah await. Jelaskan skenario yang dicegah oleh baris tersebut.</div>
+<p class="mb-0">Request POST membutuhkan waktu, dan selama menunggu pengguna bisa menekan tombol kembali sehingga <code>AddRecipePage</code> ditutup dan State-nya tidak lagi <code>mounted</code>. Ketika request akhirnya selesai, kode setelah await tetap berjalan. Tanpa pemeriksaan <code>mounted</code>, kode itu memanggil <code>setState</code>, <code>ScaffoldMessenger.of</code>(context), dan <code>Navigator.pop</code>(context) pada widget yang sudah dilepas dari tree. Hasilnya bisa berupa error seperti <code>setState()</code> called after dispose, atau <code>Navigator.pop</code> yang menutup halaman lain (misalnya <code>HomePage</code>) karena halaman form sudah tertutup. Baris <code>if (!mounted) return;</code> menghentikan fungsi pada kasus itu sehingga tidak ada operasi yang dilakukan pada widget yang sudah tidak ada.</p>
+</div>
+</div>
+
+<!-- 6. Latihan -->
+<div class="content-card" id="latihan">
+<div class="section-heading">
+<span class="section-number">6</span> Latihan
+</div>
+<div class="rubric-title" id="rubrik-l1"><span>Latihan 1 — pencarian</span><span class="rubric-pts">15 poin</span></div>
+<p>Pada latihan ini ditambahkan halaman pencarian yang dibuka dari ikon kaca pembesar di <code>AppBar</code> Home (tampak pada Gambar 34). Pengguna mengetik kata kunci, menekan Enter, lalu hasil ditampilkan dengan <code>FutureBuilder</code>. Langkah-langkahnya sebagai berikut.</p>
+<ol type="a">
+<li>Method <code>searchRecipes</code>. Di <code>RecipeService</code> ditambahkan <code>searchRecipes</code>(String query) yang memanggil GET <code>/recipes/search?q=…</code>. URL dibuat dengan <code>Uri.parse(...).replace(queryParameters: {&#x27;q&#x27;: query})</code> agar spasi dan karakter khusus di-encode dengan benar.</li>
+<li><code>SearchPage</code>. Halaman ini (<code>lib/pages/search_page.dart</code>) berupa <code>StatefulWidget</code> dengan <code>TextField</code> di <code>AppBar</code>. <code>Future&lt;List&lt;Recipe&gt;&gt;</code>? disimpan di field dan bernilai <code>null</code> sebelum pengguna mencari, sehingga tidak ada request yang terkirim saat halaman baru dibuka.</li>
+<li>Future baru saat submit. Pada <code>onSubmitted</code>, Future baru dibuat di dalam <code>setState</code>. <code>FutureBuilder</code> menampilkan loading, daftar hasil, pesan khusus jika hasil kosong, atau <code>ErrorView</code> jika gagal.</li>
+<li>Widget dipakai ulang. Hasil pencarian ditampilkan dengan <code>RecipeTile</code> dan kegagalan ditampilkan dengan <code>ErrorView</code> yang sudah ada.</li>
+</ol>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/21%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/21%20p8.png" alt="Gambar 21. Kode method searchRecipes pada recipe_service.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 21. Kode method searchRecipes pada recipe_service.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/22%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/22%20p8.png" alt="Gambar 22. Kode lib/pages/search_page.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 22. Kode lib/pages/search_page.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/23%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/23%20p8.png" alt="Gambar 23. Kode tombol pencarian di AppBar home_page.dart" class="fit" loading="lazy"></a>
+<figcaption>Gambar 23. Kode tombol pencarian di AppBar home_page.dart <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<p><strong>Hasil pengujian.</strong> Kata kunci “pasta” menampilkan tiga resep (Gambar 24) dan “pizza” menampilkan dua resep (Gambar 25). Kata kunci “xyzabc” tidak cocok dengan resep mana pun sehingga tampil pesan “Tidak ada resep untuk “xyzabc”.” (Gambar 26). Ketika koneksi terputus, pencarian “pizza” menampilkan <code>ErrorView</code> dengan pesan “Pencarian gagal.” dan tombol “Coba lagi” (Gambar 27); URL pada pesan error memperlihatkan permintaan ke <code>/recipes/search</code> dengan query parameter q=pizza.</p>
+<figure class="screenshot">
+<a href="./images/24%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/24%20p8.png" alt="Gambar 24. Hasil pencarian “pasta”: tiga resep" class="fit" loading="lazy"></a>
+<figcaption>Gambar 24. Hasil pencarian “pasta”: tiga resep <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/25%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/25%20p8.png" alt="Gambar 25. Hasil pencarian “pizza”: dua resep" class="fit" loading="lazy"></a>
+<figcaption>Gambar 25. Hasil pencarian “pizza”: dua resep <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/26%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/26%20p8.png" alt="Gambar 26. Pencarian “xyzabc”: pesan khusus untuk hasil kosong" class="fit" loading="lazy"></a>
+<figcaption>Gambar 26. Pencarian “xyzabc”: pesan khusus untuk hasil kosong <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/27%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/27%20p8.png" alt="Gambar 27. Pencarian saat koneksi terputus: ErrorView dengan tombol Coba lagi" class="fit" loading="lazy"></a>
+<figcaption>Gambar 27. Pencarian saat koneksi terputus: ErrorView dengan tombol Coba lagi <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<div class="rubric-title" id="rubrik-l2"><span>Latihan 2 — PUT dan DELETE</span><span class="rubric-pts">15 poin</span></div>
+<p>Pada <code>AppBar</code> halaman detail ditambahkan <code>PopupMenuButton</code> (ikon tiga titik) setelah tombol favorit, berisi menu ubah nama dan hapus. Method <code>updateRecipe</code> dan <code>deleteRecipe</code> dibuat di <code>RecipeService</code>, dan <code>mounted</code> diperiksa setelah setiap await.</p>
+<ol type="a">
+<li>Ubah nama. Menu ini menampilkan <code>AlertDialog</code> berisi <code>TextField</code> yang sudah terisi nama resep saat ini. Setelah Simpan ditekan, aplikasi mengirim PUT <code>/recipes/{id}</code> dengan body <code>{&quot;name&quot;: &quot;...&quot;}</code> dan menampilkan nama dari respons server di <code>SnackBar</code>.</li>
+<li>Hapus. Menu ini menampilkan dialog konfirmasi “Hapus resep?”. Jika pengguna menekan Hapus, aplikasi mengirim DELETE <code>/recipes/{id}</code>. Jika respons berisi <code>isDeleted: true</code>, <code>SnackBar</code> ditampilkan dan halaman detail ditutup.</li>
+</ol>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/28%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/28%20p8.png" alt="Gambar 28. Kode method updateRecipe dan deleteRecipe pada recipe_service.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 28. Kode method updateRecipe dan deleteRecipe pada recipe_service.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/29%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/29%20p8.png" alt="Gambar 29. Kode method _rename dan _delete pada detail_page.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 29. Kode method _rename dan _delete pada detail_page.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/30%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/30%20p8.png" alt="Gambar 30. Kode import dan PopupMenuButton pada AppBar detail_page.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 30. Kode import dan PopupMenuButton pada AppBar detail_page.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<p><strong>Hasil pengujian.</strong> Pada resep Classic Margherita Pizza, dialog “Ubah nama” tampil (Gambar 31). Setelah nama diganti menjadi “Nama Baru”, <code>SnackBar</code> menampilkan nama yang dikembalikan server (Gambar 32). Judul pada halaman detail tidak berubah karena dummyjson hanya menyimulasikan perubahan dan <code>widget.recipe</code> tidak diganti, sehingga nama baru cukup ditampilkan di <code>SnackBar</code>. Untuk hapus, dialog konfirmasi tampil lebih dahulu (Gambar 33); setelah dikonfirmasi, halaman detail tertutup dan <code>SnackBar</code> menampilkan <code>isDeleted: true</code> (Gambar 34). Classic Margherita Pizza masih ada di daftar karena penghapusan hanya simulasi.</p>
+<figure class="screenshot">
+<a href="./images/31%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/31%20p8.png" alt="Gambar 31. Dialog Ubah nama pada halaman detail" class="fit" loading="lazy"></a>
+<figcaption>Gambar 31. Dialog Ubah nama pada halaman detail <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/32%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/32%20p8.png" alt="Gambar 32. SnackBar berisi nama dari respons server setelah PUT" class="fit" loading="lazy"></a>
+<figcaption>Gambar 32. SnackBar berisi nama dari respons server setelah PUT <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/33%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/33%20p8.png" alt="Gambar 33. Dialog konfirmasi Hapus resep" class="fit" loading="lazy"></a>
+<figcaption>Gambar 33. Dialog konfirmasi Hapus resep <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/34%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/34%20p8.png" alt="Gambar 34. Setelah DELETE: SnackBar isDeleted: true dan kembali ke Home (ikon pencarian terlihat di AppBar)" class="fit" loading="lazy"></a>
+<figcaption>Gambar 34. Setelah DELETE: SnackBar isDeleted: true dan kembali ke Home (ikon pencarian terlihat di AppBar) <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<div class="rubric-title" id="rubrik-l3"><span>Latihan 3 (Bonus) — unit test tanpa internet</span><span class="rubric-pts bonus">bonus</span></div>
+<p>File <code>test/recipe_service_test.dart</code> dibuat untuk menguji <code>Recipe.fromJson</code> (rating 5 bertipe <code>int</code> terbaca sebagai 5.0 dan field yang tidak ada diberi nilai bawaan) serta <code>RecipeService.fetchRecipes</code> (mengkembalikan <code>List&lt;Recipe&gt;</code> dari respons palsu dan melempar <code>RecipeServiceException</code> jika status 404). <code>RecipeService</code> dibuat dengan <code>client: mockClient</code>, yaitu <code>MockClient</code> dari <code>package:http/testing.dart</code>, sehingga pengujian tidak membutuhkan internet. Pengujian dijalankan dengan <code>flutter test test/recipe_service_test.dart</code> dan seluruh pengujian lulus (<code>+4: All tests passed!</code>), seperti terlihat pada Gambar 36.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/35%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/35%20p8.png" alt="Gambar 35. Kode test/recipe_service_test.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 35. Kode test/recipe_service_test.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/36%20p8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/36%20p8.png" alt="Gambar 36. Hasil flutter test: semua pengujian lulus" class="fit" loading="lazy"></a>
+<figcaption>Gambar 36. Hasil flutter test: semua pengujian lulus <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+
+<!-- 7. Kesimpulan -->
+<div class="content-card" id="kesimpulan">
+<div class="section-heading">
+<span class="section-number">7</span> Kesimpulan
+</div>
+<div class="conclusion-box">
+<p>Dari praktikum ini saya menyimpulkan bahwa mengambil data dari server harus selalu memperhitungkan tiga keadaan: loading, error, dan data. <code>FutureBuilder</code> membuat ketiganya mudah ditangani, dengan syarat Future dibuat sekali di <code>initState</code> dan diganti lewat <code>setState</code> hanya ketika data perlu dimuat ulang. Jika Future ditulis di <code>build()</code>, request akan terkirim ulang pada setiap rebuild. Model <code>fromJson</code> perlu menangani field yang tidak ada dan perbedaan tipe angka pada JSON, seperti rating yang bisa terbaca sebagai <code>int</code>.</p>
+<p class="mb-0">Saya juga memahami bahwa seluruh komunikasi dengan server sebaiknya dikumpulkan di satu class service yang menerima <code>http.Client</code> dari luar, sehingga widget hanya mengurus tampilan dan service mudah diuji dengan <code>MockClient</code>. Request POST, PUT, dan DELETE harus ditangani dengan validasi form, status menyimpan, dan pemeriksaan <code>mounted</code> setelah await. Pada dummyjson, ketiganya hanya simulasi sehingga data di server tidak berubah, sedangkan pada server sungguhan aplikasi perlu memuat ulang daftar atau memperbarui daftar lokal agar perubahan tampil. Dengan begitu pertanyaan di awal modul terjawab: seluruh resep ResepKu kini berasal dari <code>https://dummyjson.com/recipes</code>, lengkap dengan loading, error, pencarian, dan pengiriman resep baru.</p>
+</div>
+</div>
+
+
+            <!-- BACK BUTTON -->
+            <div class="text-center mt-2 mb-4">
+                <a href="portfolio.html" class="btn back-btn">← Kembali ke Portfolio</a>
+            </div>
+
+        </div><!-- end col -->
+    </div><!-- end row -->
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<footer class="bg-dark text-light pt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <h5 class="fw-bold">sasyazmr</h5>
+                <p>Website Portofolio.</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <h5 class="fw-bold">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+                    <li><a href="about.html" class="text-light text-decoration-none">About</a></li>
+                    <li><a href="portfolio.html" class="text-light text-decoration-none">Portfolio</a></li>
+                    <li><a href="contact.html" class="text-light text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center pb-3">
+            <a href="https://www.instagram.com/sasyaaazmr/" class="text-light text-decoration-none me-3">Instagram</a>
+            <p class="mb-0">&copy; 2025 Sasya Zamora</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Smooth scroll for TOC -->
+<script>
+    document.querySelectorAll('.toc-list a, .rubric-nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 85, behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
