@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Praktikum 9 Aplikasi Mobile - Portofolio</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .laprak-hero {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 120px 0 60px;
+            color: white;
+        }
+
+        .laprak-hero .badge-subject {
+            background-color: #f4a6c1;
+            color: #000;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .laprak-hero h1 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            line-height: 1.3;
+        }
+
+        .laprak-hero .meta-info {
+            opacity: 0.75;
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+
+        .content-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            margin-bottom: 28px;
+        }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: #f4a6c1;
+            color: #000;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f4a6c1;
+        }
+
+        .sub-heading {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #333;
+            margin: 20px 0 8px;
+        }
+
+        .content-card p,
+        .content-card li {
+            line-height: 1.85;
+            color: #444;
+            font-size: 0.97rem;
+        }
+
+        .step-box {
+            border-left: 3px solid #f4a6c1;
+            padding: 16px 20px;
+            background: #fff9fb;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .step-box .step-title {
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number-badge {
+            background: #f4a6c1;
+            color: #000;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .code-block {
+            background: #1e1e2e;
+            color: #cdd6f4;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 10px 0 14px;
+        }
+
+        .code-block .cmd {
+            color: #a6e3a1;
+        }
+
+        .code-block .comment {
+            color: #6c7086;
+        }
+
+        figure.screenshot {
+            background: #f5f5f5;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 14px 0 4px;
+            text-align: center;
+        }
+
+        figure.screenshot img {
+            max-width: 100%;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            display: block;
+            margin: 0 auto;
+        }
+
+        figcaption {
+            font-size: 0.82rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: #fff0f5;
+            border: 1px solid #f4a6c1;
+            color: #c0547a;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin: 3px 2px;
+        }
+
+        .mvc-card {
+            border: 1px solid #ffe0ec;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #fff9fb;
+            margin-bottom: 14px;
+        }
+
+        .mvc-card .mvc-label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #c0547a;
+            margin-bottom: 6px;
+        }
+
+        .mvc-card code {
+            background: #fce4ec;
+            color: #880e4f;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, #fff0f5, #fff);
+            border: 1px solid #f4a6c1;
+            border-radius: 10px;
+            padding: 22px 26px;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc-list li {
+            padding: 6px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .toc-list li:last-child {
+            border-bottom: none;
+        }
+
+        .toc-list a {
+            color: #555;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .toc-list a:hover {
+            color: #f4a6c1;
+        }
+
+        .toc-list .toc-num {
+            color: #f4a6c1;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .back-btn {
+            background-color: #f4a6c1;
+            border-color: #f4a6c1;
+            color: #000;
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 8px 22px;
+        }
+
+        .back-btn:hover {
+            background-color: #e68fb0;
+            border-color: #e68fb0;
+            color: #000;
+        }
+
+
+        .table-lap { font-size: 0.9rem; margin: 12px 0 8px; }
+        .table-lap th { background: #fff0f5; color: #880e4f; border-color: #f4a6c1 !important; }
+        .table-lap td, .table-lap th { vertical-align: middle; border-color: #eee; }
+        .note-box { background: #fff9fb; border: 1px dashed #f4a6c1; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+        figure.screenshot img.tall { max-width: 560px; }
+        figure.screenshot img.phone { max-width: 340px; }
+    
+        @media (max-width: 768px) {
+            .content-card {
+                padding: 24px 20px;
+            }
+            .laprak-hero h1 {
+                font-size: 1.6rem;
+            }
+        }
+
+        .rubric-title {
+            display: flex;
+            align-items: center;
+            background: #fff0f5;
+            border-left: 4px solid #f4a6c1;
+            border-radius: 0 8px 8px 0;
+            color: #880e4f;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 10px 16px;
+            margin: 22px 0 12px;
+        }
+    
+        /* ===== Tambahan laprak 8 ===== */
+        .rubric-title { scroll-margin-top: 90px; }
+        .rubric-title .rubric-pts { margin-left: auto; font-size: 0.75rem; font-weight: 600; background: #f4a6c1; color: #000; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+        .rubric-title .rubric-pts.bonus { background: #e9ecef; color: #555; }
+        .section-heading .rubric-pts { margin-left: auto; font-size: 0.75rem; font-weight: 600; background: #f4a6c1; color: #000; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+        .content-card, .step-box { scroll-margin-top: 90px; }
+
+        /* ukuran gambar seragam */
+        figure.screenshot img { max-width: 100%; }
+        figure.screenshot > a, figure.screenshot > .shot-frame { display: block; width: 100%; max-width: 460px; margin: 0 auto; }
+        figure.screenshot img.fit { width: 100%; height: auto; }
+        figure.screenshot img.narrow { width: auto; max-width: 100%; max-height: 460px; }
+        figure.screenshot > a:has(img.narrow) { width: auto; max-width: 100%; }
+        .shot-frame { max-height: 460px; overflow-y: auto; border: 1px solid #ddd; border-radius: 6px; background: #fff; }
+        .shot-frame a { display: block; }
+        .shot-frame img { width: 100%; height: auto; border: none !important; border-radius: 0 !important; }
+        .zoom-hint { display: block; font-size: 0.74rem; color: #aaa; font-style: normal; margin-top: 2px; }
+
+        .rubric-nav a.tag-pill { text-decoration: none; transition: background .2s; }
+        .rubric-nav a.tag-pill:hover { background: #f4a6c1; color: #000; }
+        .toc-sub { list-style: none; padding: 4px 0 0 20px; margin: 0; }
+        .toc-sub li { padding: 2px 0; border-bottom: none !important; }
+        .toc-sub a { font-size: 0.8rem !important; color: #888 !important; }
+        .toc-sub a:hover { color: #f4a6c1 !important; }
+        .content-card ol li { margin-bottom: 6px; }
+        
+        /* ===== Tambahan laprak 9 ===== */
+        .shot-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 14px 0 6px; }
+        .shot-row figure.screenshot { flex: 1 1 190px; max-width: 250px; margin: 0; }
+        .shot-row figure.screenshot > a { max-width: 100%; width: 100%; }
+        .shot-row figure.screenshot img.ph { width: 100%; height: auto; }
+        figure.screenshot > .shot-frame { max-width: 560px; }
+        .todo-mark { background: #fff3cd; border: 1px dashed #d39e00; color: #7a5a00; padding: 1px 8px; border-radius: 4px; font-weight: 600; font-size: 0.8rem; display: inline-block; }
+        </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center fw-semibold" href="index.html">
+            <img src="images/logo.jpeg" alt="Logo" width="32" height="32" class="me-2 rounded">
+            Portfolio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link fw-medium" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link active fw-medium" href="portfolio.html">Portfolio</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium" href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="laprak-hero">
+    <div class="container">
+        <a href="portfolio.html" class="text-decoration-none text-light opacity-75 d-inline-flex align-items-center gap-2 mb-3" style="font-size:0.88rem;">
+            ← Kembali ke Portfolio
+        </a>
+        <div class="badge-subject">Praktikum Aplikasi Mobile</div>
+        <h1>Laporan Praktikum 9<br>Local Storage dan Database pada Aplikasi ResepKu</h1>
+        <p class="meta-info">
+            Sasya Zamora &nbsp;·&nbsp; 2411533014 &nbsp;·&nbsp; Informatika – Universitas Andalas &nbsp;·&nbsp; 2026/2027
+        </p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container py-5">
+    <div class="row g-4">
+
+        <!-- TABLE OF CONTENTS (sidebar) -->
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="content-card sticky-top" style="top: 90px;">
+                <h6 class="fw-bold mb-3" style="color:#c0547a;">Daftar Isi</h6>
+                <ul class="toc-list">
+                    <li><a href="#pendahuluan"><span class="toc-num">1.</span> Pendahuluan</a></li>
+                    <li><a href="#tujuan"><span class="toc-num">2.</span> Tujuan Praktikum</a></li>
+                    <li><a href="#alat"><span class="toc-num">3.</span> Alat &amp; Lingkungan</a></li>
+                    <li><a href="#langkah"><span class="toc-num">4.</span> Langkah Pengerjaan</a>
+                        <ul class="toc-sub">
+                            <li><a href="#rubrik-cp1">Checkpoint 1</a></li>
+                            <li><a href="#rubrik-cp2">Checkpoint 2</a></li>
+                            <li><a href="#rubrik-cp3">Checkpoint 3</a></li>
+                            <li><a href="#rubrik-d4">Output flutter test</a></li>
+                            <li><a href="#rubrik-d5">Tabel uji D.5</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#analisis"><span class="toc-num">5.</span> Pertanyaan Analisis</a></li>
+                    <li><a href="#latihan"><span class="toc-num">6.</span> Latihan</a>
+                        <ul class="toc-sub">
+                            <li><a href="#rubrik-l1">Latihan 1 — urutan favorit</a></li>
+                            <li><a href="#rubrik-l2">Latihan 2 — hapus semua</a></li>
+                            <li><a href="#rubrik-l3">Latihan 3 (Bonus)</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#kesimpulan"><span class="toc-num">7.</span> Kesimpulan</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="col-lg-9">
+
+            <!-- PINTASAN RUBRIK PENILAIAN -->
+            <div class="content-card rubric-nav" id="penilaian">
+                <h6 class="fw-bold mb-2" style="color:#c0547a;">Pintasan Rubrik Penilaian</h6>
+                <p class="mb-2" style="font-size:0.9rem;">Klik untuk langsung menuju bagian laporan yang dinilai:</p>
+                <a class="tag-pill" href="#rubrik-cp1">Checkpoint 1 (pengaturan tersimpan) · 15 poin</a>
+                <a class="tag-pill" href="#rubrik-cp2">Checkpoint 2 (favorit di SQLite) · 15 poin</a>
+                <a class="tag-pill" href="#rubrik-cp3">Checkpoint 3 (catatan dan migrasi) · 15 poin</a>
+                <a class="tag-pill" href="#rubrik-d4">Output flutter test (Langkah D.4) · 5 poin</a>
+                <a class="tag-pill" href="#rubrik-d5">Tabel uji Langkah D.5 · 5 poin</a>
+                <a class="tag-pill" href="#analisis">Pertanyaan analisis · 15 poin</a>
+                <a class="tag-pill" href="#rubrik-l1">Latihan 1 — urutan favorit · 15 poin</a>
+                <a class="tag-pill" href="#rubrik-l2">Latihan 2 — hapus semua · 15 poin</a>
+                <a class="tag-pill" href="#rubrik-l3">Latihan 3 (Bonus) — migrasi ke versi 3 · +5 poin</a>
+            </div>
+
+<!-- 1. Pendahuluan -->
+<div class="content-card" id="pendahuluan">
+<div class="section-heading">
+<span class="section-number">1</span> Pendahuluan
+</div>
+<p>Sampai Modul 8, resep favorit dan pilihan tampilan pada aplikasi ResepKu hilang setiap kali aplikasi ditutup, karena semuanya hanya disimpan di memori. Aplikasi mobile yang sesungguhnya harus mengingat pilihan penggunanya, dan data yang terus bertambah seperti resep favorit perlu disimpan secara terstruktur di HP. Persoalan yang dijawab modul ini adalah bagaimana menyimpan pengaturan dan favorit di HP, lalu menambah fitur baru berupa catatan pribadi tanpa menghapus data yang sudah tersimpan.</p>
+<p>Modul ini membagi penyimpanan menjadi dua jenis. Pengaturan kecil seperti mode gelap dan tampilan grid disimpan dengan <code>SharedPreferencesAsync</code>, yaitu penyimpanan key–value. Resep favorit beserta catatannya disimpan di database SQLite dengan package <code>sqflite</code>, karena datanya lebih besar, terstruktur, dan perlu operasi Create, Read, Update, dan Delete. Arsitektur dari modul sebelumnya tetap dipakai: widget membaca dan mengubah data melalui provider, sehingga perubahan terbesar ada di dalam provider, sedangkan <code>RecipeTile</code>, <code>RecipeGridCard</code>, dan <code>DetailPage</code> hampir tidak berubah.</p>
+<p>Pada praktikum ini saya melanjutkan project ResepKu dari Modul 8. Saya membuat <code>SettingsProvider</code> untuk pengaturan, membuat tabel <code>favorites</code> di SQLite (versi 1) dengan kontrak <code>FavoriteStore</code>, lalu menambah kolom <code>note</code> lewat migrasi ke versi 2 tanpa menghapus favorit yang sudah ada. Setelah itu saya menulis unit test dan widget test yang berjalan tanpa emulator. Pada bagian latihan saya menambahkan pilihan urutan favorit yang tersimpan, fitur hapus semua favorit, dan sebagai bonus migrasi ke versi 3 dengan kolom <code>cooked_count</code> beserta tombol “Sudah dimasak”.</p>
+</div>
+
+<!-- 2. Tujuan Praktikum -->
+<div class="content-card" id="tujuan">
+<div class="section-heading">
+<span class="section-number">2</span> Tujuan Praktikum
+</div>
+<ul class="mt-2">
+<li>Menyimpan dan membaca pengaturan aplikasi (mode gelap dan tampilan grid) dengan <code>SharedPreferencesAsync</code>.</li>
+<li>Membuat tabel SQLite dan menerapkan operasi Create, Read, dan Delete untuk resep favorit.</li>
+<li>Menambah operasi Update (catatan pribadi) beserta migrasi tabel dari versi 1 ke versi 2 tanpa menghapus data.</li>
+<li>Menguji kode penyimpanan tanpa emulator dengan SharedPreferences di memori dan <code>sqflite_common_ffi</code>.</li>
+</ul>
+</div>
+
+<!-- 3. Alat &amp; Lingkungan -->
+<div class="content-card" id="alat">
+<div class="section-heading">
+<span class="section-number">3</span> Alat &amp; Lingkungan
+</div>
+<ul class="mt-2">
+<li><strong>Flutter SDK</strong> versi stable</li>
+<li><strong>VS Code</strong> dengan extension Flutter</li>
+<li><strong>Project resepku</strong> dari Modul 8 (dilanjutkan, bukan project baru)</li>
+<li><strong>HP Android fisik (Redmi A2, kode model 23028RN4DG, Android 13)</strong> yang dihubungkan ke laptop dengan kabel USB dan Debugging USB aktif. Plugin <code>sqflite</code> tidak mendukung web, sehingga aplikasi tidak dapat dijalankan di Chrome atau Edge.</li>
+<li><strong>Package</strong> <code>shared_preferences</code> 2.5.6, <code>sqflite</code> 2.4.6, dan <code>path</code> 1.9.1 untuk aplikasi, serta <code>sqflite_common_ffi</code> 2.4.7 dan <code>shared_preferences_platform_interface</code> 2.4.2 untuk pengujian</li>
+<li><strong>Koneksi internet</strong>, karena daftar resep dan foto tetap diambil dari <code>dummyjson.com</code> (Modul 8)</li>
+</ul>
+<p>Penyimpanan yang dipakai pada praktikum ini adalah sebagai berikut.</p>
+<div class="table-responsive">
+<table class="table table-bordered table-lap"><thead><tr><th>Data</th><th>Penyimpanan</th><th>Rincian</th></tr></thead><tbody>
+<tr><td>Mode gelap, tampilan grid, urutan favorit</td><td><code>SharedPreferencesAsync</code></td><td>Key <code>is_dark</code>, <code>is_grid</code>, dan <code>favorite_sort</code> (Latihan 1)</td></tr>
+<tr><td>Resep favorit beserta catatan dan jumlah dimasak</td><td>SQLite (<code>sqflite</code>)</td><td>File <code>resepku.db</code>, tabel <code>favorites</code> dengan kolom <code>id</code>, <code>name</code>, <code>data</code>, <code>note</code>, <code>cooked_count</code>, dan <code>saved_at</code></td></tr>
+</tbody></table>
+</div>
+<div class="note-box">Versi struktur tabel naik tiga kali selama praktikum: versi 1 (<code>id</code>, <code>name</code>, <code>data</code>, <code>saved_at</code>), versi 2 (menambah kolom <code>note</code>), dan versi 3 (menambah kolom <code>cooked_count</code>, Latihan 3).</div>
+</div>
+
+<!-- 4. Langkah-Langkah Pengerjaan -->
+<div class="content-card" id="langkah">
+<div class="section-heading">
+<span class="section-number">4</span> Langkah-Langkah Pengerjaan
+</div>
+<div class="sub-heading mt-4">Persiapan: Menghubungkan HP Android</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">•</span>
+Menghubungkan Redmi A2 ke laptop
+</div>
+<p>Sebelum mengubah kode, HP dipastikan terdeteksi lebih dulu. Di HP, Opsi pengembang dan Debugging USB diaktifkan, kabel USB disambungkan dengan mode <strong>Transfer file</strong>, lalu izin “Izinkan debugging USB?” disetujui. Di terminal VS Code, perintah <code>flutter devices</code> menampilkan HP sebagai <code>23028RN4DG (mobile) • android-arm • Android 13 (API 33)</code>, kemudian perangkat itu dipilih di pojok kanan bawah VS Code. Sebagai uji awal, ResepKu dari Modul 8 dijalankan dengan F5 dan terpasang di HP.</p>
+<p>Setelah plugin pertama dipasang (Langkah A.1), Flutter menampilkan pesan <em>Building with plugins requires symlink support</em>. Pesan ini diselesaikan dengan mengaktifkan <strong>Developer Mode</strong> di Windows (<code>start ms-settings:developers</code>), lalu <code>flutter pub get</code> dijalankan lagi dan berhasil tanpa pesan itu.</p>
+</div>
+<div class="sub-heading mt-4">Bagian A: Pengaturan dengan SharedPreferencesAsync</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">1</span>
+Memasang shared_preferences
+</div>
+<p>Package dipasang dengan perintah berikut.</p>
+<div class="code-block"><span class="cmd">$</span> flutter pub add shared_preferences</div>
+<p>Versi yang terpasang adalah <code>shared_preferences</code> 2.5.6. Karena <code>shared_preferences</code> adalah plugin yang memanggil kode native, aplikasi harus dihentikan (Stop) lalu dijalankan ulang dari awal. Hot reload dan hot restart saja menghasilkan <code>MissingPluginException</code> karena kode native belum ikut di-build.</p>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">2</span>
+Membuat SettingsProvider
+</div>
+<p>File baru <code>lib/providers/settings_provider.dart</code> berisi <code>SettingsProvider</code> yang menyimpan pengaturan di HP dengan <code>SharedPreferencesAsync</code>. Key ditulis sekali sebagai konstanta (<code>is_grid</code> dan <code>is_dark</code>) agar tidak salah ketik. Nilai saat ini disimpan di field <code>_isGrid</code> dan <code>_isDark</code> sehingga <code>build()</code> dapat membacanya tanpa <code>await</code>; dengan begitu provider berperan sebagai cache. Method <code>load()</code> membaca nilai tersimpan, dan jika key belum pernah disimpan (pembukaan pertama) hasilnya <code>null</code> sehingga <code>?? false</code> dipakai sebagai nilai bawaan. Method <code>setGrid</code> dan <code>setDark</code> memanggil <code>notifyListeners()</code> lebih dulu agar tampilan berubah seketika, baru kemudian menulis ke penyimpanan. Getter <code>themeMode</code> mengubah nilai bool menjadi <code>ThemeMode</code> untuk <code>MaterialApp</code>. Kode lengkap versi akhir file ini (setelah ditambah <code>FavoriteSort</code> pada Latihan 1) tampil pada Gambar 20.</p>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">3</span>
+Memuat pengaturan di main
+</div>
+<p>Isi <code>lib/main.dart</code> diganti: <code>main</code> kini <code>async</code>, memanggil <code>WidgetsFlutterBinding.ensureInitialized()</code> (wajib sebelum memakai plugin di dalam <code>main</code>), lalu <code>await settings.load()</code> sebelum <code>runApp</code>. Dengan begitu tampilan pertama sudah memakai tema yang benar, tanpa berkedip terang. <code>SettingsProvider</code> didaftarkan dengan <code>ChangeNotifierProvider.value</code> karena objeknya sudah dibuat di <code>main</code>, dan <code>MaterialApp</code> memilih <code>theme</code> atau <code>darkTheme</code> dari <code>themeMode</code>. Footer identitas NIM dan nama dari Modul 6 tetap dipasang lewat <code>builder</code>.</p>
+<p>File <code>lib/providers/theme_provider.dart</code> dari Latihan 1 Modul 6 saya hapus karena mode gelap kini diurus oleh <code>SettingsProvider</code>. Akibatnya <code>settings_page.dart</code> sementara menampilkan error karena masih mengimpor file itu, dan error tersebut hilang setelah halaman Pengaturan ditulis ulang pada langkah 5. Kode <code>main.dart</code> versi akhir tampil pada Gambar 7.</p>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">4</span>
+Tampilan grid dari SettingsProvider
+</div>
+<p>Pada <code>home_page.dart</code> dilakukan empat perubahan. Pertama, ditambahkan import <code>settings_provider.dart</code>. Kedua, field <code>bool _isGrid</code> dihapus. Ketiga, di awal <code>build</code> nilai dibaca dengan <code>context.watch&lt;SettingsProvider&gt;()</code>. Keempat, <code>IconButton</code> tampilan grid diganti sehingga <code>onPressed</code> memanggil <code>settings.setGrid(!isGrid)</code> tanpa <code>setState</code>, dan <code>RefreshIndicator</code> memakai <code>isGrid</code>. Tombol lain pada AppBar (Cari, favorit, dan Pengaturan) tidak diubah. Karena AppBar kini berisi empat tombol, teks judul dibungkus <code>Flexible</code> agar tidak overflow di layar 360 dp.</p>
+<figure class="screenshot">
+<a href="./images/appmob9-28.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-28.png" alt="Gambar 1. Perubahan pada home_page.dart: pembacaan SettingsProvider, tombol grid, judul dengan Flexible, dan RefreshIndicator" class="fit" loading="lazy"></a>
+<figcaption>Gambar 1. Perubahan pada home_page.dart: pembacaan SettingsProvider, tombol grid, judul dengan Flexible, dan RefreshIndicator <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">5</span>
+Halaman Pengaturan
+</div>
+<p>Seluruh isi <code>lib/pages/settings_page.dart</code> ditulis ulang agar switch mode gelap memakai <code>SettingsProvider</code>, bukan <code>ThemeProvider</code>. Halaman memiliki dua <code>SwitchListTile</code> (Mode gelap dan Tampilan grid) yang <code>onChanged</code>-nya langsung memanggil <code>settings.setDark</code> dan <code>settings.setGrid</code>, serta keterangan bahwa pengaturan tersimpan di HP. Setelah file ini diganti, panel Problems tidak lagi menampilkan error. Versi akhir halaman ini, yang sudah ditambah tombol hapus semua favorit pada Latihan 2, tampil pada Gambar 23.</p>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">6</span>
+Mencoba pengaturan
+</div>
+<p>Aplikasi dihentikan lalu dijalankan ulang dari awal karena ada plugin baru. Di halaman Pengaturan saya mengaktifkan Mode gelap dan Tampilan grid, dan tampilan berubah seketika. Aplikasi kemudian ditutup sepenuhnya dari Recent apps dan dibuka lagi dari ikon di HP. Mode gelap dan tampilan grid tetap aktif, sedangkan favorit masih hilang karena baru diselesaikan di Bagian B.</p>
+<div class="rubric-title" id="rubrik-cp1"><span>Checkpoint 1 (pengaturan tersimpan)</span><span class="rubric-pts">15 poin</span></div>
+<p>Halaman Pengaturan (Gambar 2) dan Home dalam mode gelap dengan tampilan grid setelah aplikasi dibuka ulang (Gambar 3). Footer NIM dan nama tampil pada setiap screenshot.</p>
+<div class="shot-row">
+<figure class="screenshot">
+<a href="./images/appmob9-1.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-1.jpeg" alt="Gambar 2. Checkpoint 1: halaman Pengaturan dengan Mode gelap dan Tampilan grid aktif" class="ph" loading="lazy"></a>
+<figcaption>Gambar 2. Checkpoint 1: halaman Pengaturan dengan Mode gelap dan Tampilan grid aktif <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/appmob9-2.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-2.jpeg" alt="Gambar 3. Checkpoint 1: Home mode gelap dengan tampilan grid setelah aplikasi dibuka ulang" class="ph" loading="lazy"></a>
+<figcaption>Gambar 3. Checkpoint 1: Home mode gelap dengan tampilan grid setelah aplikasi dibuka ulang <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="sub-heading mt-4">Bagian B: Favorit Tersimpan di SQLite (Versi 1)</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">1</span>
+Memasang sqflite dan path
+</div>
+<p>Dua package dipasang dengan satu perintah. <code>sqflite</code> adalah plugin database SQLite, sedangkan <code>path</code> dipakai untuk menggabungkan folder dan nama file database dengan pemisah yang benar. Karena <code>sqflite</code> juga plugin, aplikasi kembali dihentikan dan dijalankan ulang setelah pemasangan.</p>
+<div class="code-block"><span class="cmd">$</span> flutter pub add sqflite path</div>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">2</span>
+Recipe.toJson
+</div>
+<p>Seluruh resep akan disimpan sebagai teks JSON di satu kolom, sehingga class <code>Recipe</code> membutuhkan kebalikan dari <code>fromJson</code>. Method <code>toJson()</code> ditambahkan di dalam class <code>Recipe</code> (<code>lib/models/recipe.dart</code>), tepat setelah <code>factory fromJson</code>, dan mengembalikan Map berisi kedua belas field resep dengan key yang sama seperti yang dibaca <code>fromJson</code>.</p>
+<figure class="screenshot">
+<a href="./images/appmob9-19.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-19.png" alt="Gambar 4. Method toJson pada recipe.dart" class="fit" loading="lazy"></a>
+<figcaption>Gambar 4. Method toJson pada recipe.dart <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">3</span>
+Model Favorite
+</div>
+<p>File baru <code>lib/models/favorite.dart</code> berisi class <code>Favorite</code> yang membungkus satu <code>Recipe</code> beserta waktu resep disimpan (<code>savedAt</code>). <code>toMap()</code> mengubah objek menjadi satu baris tabel: seluruh resep disimpan sebagai teks JSON di kolom <code>data</code> dengan <code>jsonEncode(recipe.toJson())</code>, dan waktu disimpan sebagai angka milidetik (<code>millisecondsSinceEpoch</code>) karena SQLite tidak punya tipe tanggal. <code>Favorite.fromMap</code> adalah kebalikannya. Versi akhir file ini tampil pada Gambar 10.</p>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">4</span>
+FavoriteDatabase
+</div>
+<p>Folder <code>lib/data</code> dibuat, lalu file <code>favorite_database.dart</code> berisi dua hal. <code>FavoriteStore</code> adalah kontrak (<code>abstract interface class</code>) berisi operasi penyimpanan favorit, sehingga <code>FavoriteProvider</code> hanya mengenal kontrak ini dan bukan SQLite secara langsung. <code>FavoriteDatabase</code> adalah implementasinya dengan SQLite. Database dibuka sekali saat pertama dibutuhkan lalu dipakai ulang (<code>_db ??= await _open()</code>), lokasi file dibentuk dengan <code>p.join(await _factory.getDatabasesPath(), 'resepku.db')</code>, dan tabel dibuat oleh <code>onCreate</code> hanya ketika file database belum ada. Kolom <code>id</code> memakai <code>INTEGER PRIMARY KEY</code> sehingga satu resep hanya tersimpan sekali.</p>
+<div class="table-responsive">
+<table class="table table-bordered table-lap"><thead><tr><th>Operasi</th><th>Method</th><th>Cara kerja</th></tr></thead><tbody>
+<tr><td>Create</td><td><code>insert</code></td><td><code>db.insert</code> dengan <code>ConflictAlgorithm.replace</code>: jika id sudah ada, baris lama diganti, bukan error</td></tr>
+<tr><td>Read</td><td><code>getAll</code></td><td><code>db.query</code> dengan <code>orderBy: 'saved_at DESC'</code> sehingga yang terbaru di atas</td></tr>
+<tr><td>Delete</td><td><code>delete</code></td><td><code>db.delete</code> dengan <code>where: 'id = ?'</code> dan <code>whereArgs</code>, sehingga nilai dikirim terpisah dari perintah SQL</td></tr>
+</tbody></table>
+</div>
+<p>Pada kode di bawah, file ini sudah berisi tambahan dari Bagian C dan Latihan 2 dan 3 (operasi Update, <code>deleteAll</code>, dan <code>incrementCooked</code>) sehingga <code>_version</code> bernilai 3. Tambahan itu dibahas pada bagian masing-masing.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-21.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-21.png" alt="Gambar 5. Kode lib/data/favorite_database.dart (versi akhir)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 5. Kode lib/data/favorite_database.dart (versi akhir) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">5</span>
+FavoriteProvider memakai database
+</div>
+<p>Seluruh isi <code>favorite_provider.dart</code> diganti. Provider kini menerima <code>FavoriteStore</code> lewat konstruktor, bukan membuat database sendiri. Daftar favorit tetap disimpan di memori (<code>List&lt;Favorite&gt; _items</code>) agar widget membacanya tanpa <code>await</code>, dan dari luar hanya tersedia tampilan baca-saja lewat <code>UnmodifiableListView</code>. <code>load()</code> mengisi memori dari database saat aplikasi dibuka. <code>toggle()</code> bersifat <code>async</code>: memori diubah dan <code>notifyListeners()</code> dipanggil lebih dulu supaya tampilan berubah seketika, baru kemudian perubahan ditulis ke database.</p>
+<p>Karena <code>items</code> kini berisi <code>Favorite</code>, bukan <code>Recipe</code>, halaman Favorit disesuaikan: resep diambil lewat <code>item.recipe</code>. Tombol Hapus semua dari Latihan 2 Modul 6 sementara dinonaktifkan karena <code>clear()</code> belum ada, dan dibuat ulang dengan database pada Latihan 2 modul ini. <code>RecipeTile</code>, <code>RecipeGridCard</code>, <code>DetailPage</code>, dan <code>FavoriteBadgeButton</code> tidak perlu diubah karena tetap memakai <code>isFavorite</code>, <code>toggle</code>, dan <code>count</code>.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-22.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-22.png" alt="Gambar 6. Kode lib/providers/favorite_provider.dart (versi akhir, sudah memuat updateNote, incrementCooked, dan clear)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 6. Kode lib/providers/favorite_provider.dart (versi akhir, sudah memuat updateNote, incrementCooked, dan clear) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">6</span>
+Memuat favorit di main
+</div>
+<p>Di <code>main.dart</code> ditambahkan import <code>favorite_database.dart</code>. <code>FavoriteProvider</code> dibuat dengan <code>FavoriteDatabase()</code>, lalu pengaturan dan favorit dimuat bersamaan dengan <code>await Future.wait([settings.load(), favorites.load()])</code> sebelum <code>runApp</code>. Kedua provider didaftarkan dengan <code>ChangeNotifierProvider.value</code>.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-17.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-17.png" alt="Gambar 7. Kode lib/main.dart (versi akhir)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 7. Kode lib/main.dart (versi akhir) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">7</span>
+Mencoba favorit tersimpan
+</div>
+<p>Aplikasi dijalankan ulang dari awal karena ada plugin baru. Tiga resep ditandai sebagai favorit sehingga badge menunjukkan 3. Setelah aplikasi ditutup sepenuhnya dari Recent apps lalu dibuka kembali, ketiga resep tetap bertanda favorit dan badge tetap 3. Satu resep kemudian dihapus dari halaman Favorit, dan setelah aplikasi dibuka ulang hanya dua favorit yang tersisa. Dua favorit ini sengaja dibiarkan karena dipakai untuk menguji migrasi di Bagian C.</p>
+<div class="rubric-title" id="rubrik-cp2"><span>Checkpoint 2 (favorit di SQLite)</span><span class="rubric-pts">15 poin</span></div>
+<p>Home setelah aplikasi dibuka ulang dengan ikon hati dan badge yang masih ada (Gambar 8), serta halaman Favorit yang berisi dua resep (Gambar 9). Footer NIM dan nama tampil pada setiap screenshot.</p>
+<div class="shot-row">
+<figure class="screenshot">
+<a href="./images/appmob9-3.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-3.jpeg" alt="Gambar 8. Checkpoint 2: Home setelah dibuka ulang, ikon hati dan badge 2 masih ada" class="ph" loading="lazy"></a>
+<figcaption>Gambar 8. Checkpoint 2: Home setelah dibuka ulang, ikon hati dan badge 2 masih ada <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/appmob9-4.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-4.jpeg" alt="Gambar 9. Checkpoint 2: halaman Favorit berisi dua resep tersimpan" class="ph" loading="lazy"></a>
+<figcaption>Gambar 9. Checkpoint 2: halaman Favorit berisi dua resep tersimpan <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="sub-heading mt-4">Bagian C: Catatan Pribadi dan Migrasi ke Versi 2</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">1</span>
+Favorite dengan catatan
+</div>
+<p>Seluruh isi <code>favorite.dart</code> diganti. Tambahannya adalah field <code>note</code> (nilai bawaan teks kosong), method <code>copyWith</code>, dan kolom <code>note</code> pada <code>toMap</code> dan <code>fromMap</code>. Objek <code>Favorite</code> bersifat immutable, sehingga perubahan catatan menghasilkan objek baru lewat <code>copyWith</code>. <code>fromMap</code> memakai <code>map['note'] as String? ?? ''</code> agar aman dibaca walaupun nilainya <code>null</code>.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-20.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-20.png" alt="Gambar 10. Kode lib/models/favorite.dart (versi akhir, sudah memuat cookedCount dari Latihan 3)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 10. Kode lib/models/favorite.dart (versi akhir, sudah memuat cookedCount dari Latihan 3) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">2</span>
+FavoriteDatabase versi 2
+</div>
+<p>Lima perubahan dilakukan pada <code>favorite_database.dart</code>: (a) kontrak <code>FavoriteStore</code> mendapat method <code>updateNote(int id, String note)</code>; (b) <code>_version</code> dinaikkan menjadi 2; (c) <code>onUpgrade: _onUpgrade</code> ditambahkan pada <code>OpenDatabaseOptions</code>; (d) kolom <code>note TEXT NOT NULL DEFAULT ''</code> ditambahkan pada <code>CREATE TABLE</code> agar instalasi baru langsung mendapat struktur terbaru; (e) method <code>_onUpgrade</code> dan <code>updateNote</code> ditambahkan.</p>
+<p>Di dalam <code>_onUpgrade</code>, <code>if (oldVersion &lt; 2)</code> menjalankan <code>ALTER TABLE favorites ADD COLUMN note TEXT NOT NULL DEFAULT ''</code>. Perintah ini menambah kolom tanpa menghapus baris yang ada, dan <code>DEFAULT ''</code> mengisi catatan kosong pada baris lama. Pengecekan ditulis dengan <code>if</code> berurutan, bukan <code>else</code>, agar pengguna yang melompati beberapa versi tetap menjalankan semua langkah. <code>updateNote</code> memakai <code>db.update</code> sehingga hanya kolom <code>note</code> pada baris dengan id tersebut yang berubah. Kode lengkapnya dapat dilihat pada Gambar 5.</p>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">3</span>
+updateNote di FavoriteProvider
+</div>
+<p>Method <code>updateNote(int id, String note)</code> ditambahkan di akhir <code>FavoriteProvider</code>. Method ini mencari posisi favorit dengan <code>indexWhere</code> (berhenti jika tidak ditemukan), mengganti objek di memori dengan hasil <code>copyWith(note: note)</code>, memanggil <code>notifyListeners()</code>, lalu menulis ke database. Urutannya sama seperti <code>toggle</code>: tampilan berubah lebih dulu, baru disimpan (lihat Gambar 6).</p>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">4</span>
+Halaman Favorit dengan catatan
+</div>
+<p>Seluruh isi <code>favorite_page.dart</code> diganti. Setiap favorit menampilkan catatannya pada subtitle (atau “Belum ada catatan” jika kosong), memiliki ikon catatan yang membuka dialog <code>_NoteDialog</code>, dan dapat dibuka ke <code>DetailPage</code> karena resep lengkap tersedia dari kolom <code>data</code>. Method <code>_editNote</code> memakai <code>showDialog&lt;String&gt;</code> yang mengembalikan teks catatan jika Simpan ditekan atau <code>null</code> jika Batal, lalu memeriksa <code>context.mounted</code> setelah <code>await</code> sebelum memanggil <code>updateNote</code>. <code>_NoteDialog</code> berupa <code>StatefulWidget</code> agar dapat membuat dan men-dispose <code>TextEditingController</code> miliknya sendiri.</p>
+<p>Kode pada gambar di bawah adalah versi akhir halaman ini, yang juga memuat menu urutan (Latihan 1) dan jumlah dimasak (Latihan 3).</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-23.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-23.png" alt="Gambar 11. Kode lib/pages/favorite_page.dart (versi akhir)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 11. Kode lib/pages/favorite_page.dart (versi akhir) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">5</span>
+Mencoba migrasi
+</div>
+<p>Aplikasi <strong>tidak di-uninstall</strong>; hanya dihentikan lalu dijalankan ulang agar database dibuka dengan versi 2. Karena file <code>resepku.db</code> di HP masih versi 1 dan berisi dua favorit, <code>onUpgrade</code> dijalankan. Pada halaman Favorit, dua favorit dari Bagian B masih ada dengan subtitle “Belum ada catatan”, artinya kolom <code>note</code> berhasil ditambahkan tanpa menghapus data. Saya menekan ikon catatan dan menulis catatan “tambah keju” pada Classic Margherita Pizza, lalu menyimpannya. Setelah aplikasi ditutup dan dibuka lagi, catatan tetap ada.</p>
+<div class="rubric-title" id="rubrik-cp3"><span>Checkpoint 3 (catatan dan migrasi)</span><span class="rubric-pts">15 poin</span></div>
+<p>Halaman Favorit setelah migrasi dengan favorit lama masih ada (Gambar 12), dialog untuk mengisi catatan (Gambar 13), dan halaman Favorit yang berisi catatan setelah aplikasi dibuka ulang (Gambar 14). Footer NIM dan nama tampil pada screenshot kecuali Gambar 13, yang sebagian tertutup keyboard saat dialog catatan aktif.</p>
+<div class="shot-row">
+<figure class="screenshot">
+<a href="./images/appmob9-5.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-5.jpeg" alt="Gambar 12. Checkpoint 3: halaman Favorit setelah migrasi, favorit lama masih ada" class="ph" loading="lazy"></a>
+<figcaption>Gambar 12. Checkpoint 3: halaman Favorit setelah migrasi, favorit lama masih ada <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/appmob9-6.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-6.jpeg" alt="Gambar 13. Checkpoint 3: dialog Catatan pribadi saat catatan diisi" class="ph" loading="lazy"></a>
+<figcaption>Gambar 13. Checkpoint 3: dialog Catatan pribadi saat catatan diisi <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/appmob9-7.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-7.jpeg" alt="Gambar 14. Checkpoint 3: halaman Favorit berisi catatan setelah aplikasi dibuka ulang" class="ph" loading="lazy"></a>
+<figcaption>Gambar 14. Checkpoint 3: halaman Favorit berisi catatan setelah aplikasi dibuka ulang <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+</div>
+<div class="sub-heading mt-4">Bagian D: Pengujian</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">1</span>
+Package untuk pengujian
+</div>
+<p>Dua package yang hanya dipakai saat pengujian dipasang dengan awalan <code>dev:</code> sehingga masuk ke <code>dev_dependencies</code>: <code>sqflite_common_ffi</code> (SQLite versi komputer) dan <code>shared_preferences_platform_interface</code> (penyimpanan tiruan di memori).</p>
+<div class="code-block"><span class="cmd">$</span> flutter pub add dev:sqflite_common_ffi dev:shared_preferences_platform_interface</div>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">2</span>
+MemoryFavoriteStore
+</div>
+<p>File <code>test/fakes.dart</code> berisi <code>MemoryFavoriteStore</code>, yaitu implementasi <code>FavoriteStore</code> di memori sebagai pengganti SQLite pada widget test, serta fungsi <code>sampleFavorite</code> yang membuat favorit contoh dari resep pertama (Classic Margherita Pizza). File ini mengimpor <code>fixtures.dart</code> yang menyediakan data JSON resep. Di project saya file <code>fixtures.dart</code> belum ada, sehingga dibuat sendiri dengan isi minimal berupa tiga resep contoh, dengan Classic Margherita Pizza sebagai resep pertama.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-24.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-24.png" alt="Gambar 15. Kode test/fakes.dart (versi akhir, sudah memuat incrementCooked dan deleteAll)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 15. Kode test/fakes.dart (versi akhir, sudah memuat incrementCooked dan deleteAll) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">3</span>
+Widget test
+</div>
+<p>Fungsi <code>buildApp</code> menyusun aplikasi untuk pengujian dengan tiga bahan palsu: SharedPreferences di memori, <code>MemoryFavoriteStore</code>, dan client HTTP tiruan. <code>setUp</code> mengosongkan SharedPreferences tiruan sebelum setiap test, dan dua test ditambahkan: pilihan grid dibaca dari SharedPreferences saat aplikasi dibuka, serta favorit dan catatan yang tersimpan tampil saat aplikasi dibuka. Karena <code>widget_test.dart</code> juga belum ada di project saya, file ini dibuat utuh, termasuk fungsi pendukung <code>usePhoneSize</code> (ukuran layar 360 dp) dan <code>okClient</code> (respons internet palsu dari <code>fixtures.dart</code>) serta satu test pembuka yang memeriksa Home menampilkan daftar resep.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-25.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-25.png" alt="Gambar 16. Kode test/widget_test.dart: buildApp, setUp, dan dua test dari modul" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 16. Kode test/widget_test.dart: buildApp, setUp, dan dua test dari modul <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">4</span>
+Unit test SettingsProvider dan FavoriteDatabase
+</div>
+<p>Dua file unit test dibuat. <code>settings_provider_test.dart</code> menguji pembukaan pertama (tampilan list dan tema terang), nilai yang tetap ada setelah “dibuka ulang” (objek <code>SettingsProvider</code> kedua yang membaca ulang penyimpanan), pembacaan data yang sudah tersimpan sebelumnya, dan <code>setDark</code> yang memberi tahu listener. <code>favorite_database_test.dart</code> menguji database dengan SQLite versi komputer (<code>sqfliteFfiInit</code> dan <code>databaseFactoryFfi</code>) dan <code>inMemoryDatabasePath</code> sehingga setiap test mulai dari kosong: insert dan getAll dengan urutan terbaru di atas, resep tersimpan utuh, insert id yang sama mengganti baris lama, <code>updateNote</code> dan <code>delete</code>, serta migrasi versi 1 ke 2 yang tidak menghapus data. Pada test migrasi, tabel versi 1 dibuat manual tanpa kolom <code>note</code> di file sementara dan diisi satu baris, lalu file yang sama dibuka oleh <code>FavoriteDatabase</code> versi terbaru sehingga <code>onUpgrade</code> berjalan.</p>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-26.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-26.png" alt="Gambar 17. Kode test/settings_provider_test.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 17. Kode test/settings_provider_test.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-27.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-27.png" alt="Gambar 18. Kode test/favorite_database_test.dart" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 18. Kode test/favorite_database_test.dart <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<div class="rubric-title" id="rubrik-d4"><span>Output flutter test (Langkah D.4)</span><span class="rubric-pts">5 poin</span></div>
+<p>Seluruh pengujian dijalankan dengan <code>flutter test</code>. Hasilnya <code>+16: All tests passed!</code> (Gambar 19).</p>
+<div class="code-block"><span class="cmd">$</span> flutter test</div>
+<figure class="screenshot">
+<a href="./images/appmob9-8.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-8.png" alt="Gambar 19. Hasil flutter test pada Langkah D.4: 16 pengujian lulus" class="fit" loading="lazy"></a>
+<figcaption>Gambar 19. Hasil flutter test pada Langkah D.4: 16 pengujian lulus <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="step-box">
+<div class="step-title">
+<span class="step-number-badge">5</span>
+Menguji aplikasi di HP
+</div>
+<p>Tujuh skenario diuji langsung di HP Redmi A2. Aplikasi dibuka dari ikon di HP, dan untuk skenario yang menguji penyimpanan, aplikasi ditutup sepenuhnya dari Recent apps lalu dibuka lagi.</p>
+<div class="rubric-title" id="rubrik-d5"><span>Tabel uji Langkah D.5</span><span class="rubric-pts">5 poin</span></div>
+
+<div class="table-responsive">
+<table class="table table-bordered table-lap"><thead><tr><th>No</th><th>Skenario</th><th>Hasil yang diharapkan</th><th>Hasil pengamatan</th><th>Sesuai?</th></tr></thead><tbody>
+<tr><td>1</td><td>Aktifkan mode gelap, tutup dan buka aplikasi</td><td>Aplikasi langsung tampil gelap, tanpa berkedip terang</td><td>Aplikasi langsung tampil gelap tanpa berkedip terang</td><td>✓ Sesuai</td></tr>
+<tr><td>2</td><td>Tekan tombol grid di AppBar, tutup dan buka aplikasi</td><td>Tampilan grid tetap aktif</td><td>Home langsung tampil grid dua kolom</td><td>✓ Sesuai</td></tr>
+<tr><td>3</td><td>Tandai dua resep, tutup dan buka aplikasi</td><td>Ikon hati dan badge tetap</td><td>Ikon hati terisi dan badge tetap sama</td><td>✓ Sesuai</td></tr>
+<tr><td>4</td><td>Tulis catatan pada satu favorit, tutup dan buka aplikasi</td><td>Catatan tetap ada</td><td>Catatan tetap tampil pada halaman Favorit</td><td>✓ Sesuai</td></tr>
+<tr><td>5</td><td>Buka detail resep dari halaman Favorit</td><td>Bahan dan langkah memasak tampil lengkap</td><td>Bahan dan langkah memasak tampil lengkap pada halaman Detail</td><td>✓ Sesuai</td></tr>
+<tr><td>6</td><td>Hapus favorit dari halaman Detail</td><td>Hilang juga dari halaman Favorit dan badge berkurang</td><td>Resep hilang dari halaman Favorit dan badge berkurang satu</td><td>✓ Sesuai</td></tr>
+<tr><td>7</td><td>Mode pesawat, lalu buka halaman Favorit</td><td>Favorit tetap tampil (data lokal, tidak butuh internet)</td><td>Halaman Favorit tetap tampil dengan data dan catatan yang sama</td><td>✓ Sesuai</td></tr>
+</tbody></table>
+</div>
+</div>
+</div>
+
+<!-- 5. Pertanyaan Analisis -->
+<div class="content-card" id="analisis">
+<div class="section-heading">
+<span class="section-number">5</span> Pertanyaan Analisis<span class="rubric-pts ms-auto">15 poin</span>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">1. Pengaturan disimpan dengan SharedPreferencesAsync, sedangkan favorit dengan SQLite. Jelaskan alasan pemilihan masing-masing.</div>
+<p class="mb-0">Pengaturan seperti mode gelap dan tampilan grid hanyalah nilai kecil dan sederhana (bool) yang dibaca lewat satu key, tanpa hubungan antardata dan tanpa perlu pencarian atau pengurutan. <code>SharedPreferencesAsync</code> memang dirancang untuk penyimpanan key–value kecil seperti ini, dan cukup dengan satu panggilan untuk membaca atau menulis. Favorit berbeda: setiap favorit memuat seluruh resep (bahan dan langkah), catatan, dan waktu disimpan, jumlahnya terus bertambah, dan perlu operasi Create, Read, Update, dan Delete pada satu baris tertentu serta pengurutan (<code>ORDER BY saved_at DESC</code>). Hal-hal itu ditangani dengan baik oleh SQLite, sedangkan jika daftar favorit dipaksakan masuk ke key–value, seluruh daftar harus dibaca dan ditulis ulang setiap kali ada perubahan kecil, dan perubahan struktur data sulit dimigrasikan.</p>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">2. Di SettingsProvider.setGrid, notifyListeners dipanggil sebelum await setBool. Apa kelebihan urutan ini, dan apa risikonya jika penulisan ke penyimpanan gagal?</div>
+<p class="mb-0">Kelebihannya, tampilan berubah seketika tanpa menunggu proses tulis ke penyimpanan selesai, karena <code>notifyListeners()</code> langsung membuat widget dibangun ulang dengan nilai baru yang sudah ada di memori. Pengguna merasakan aplikasi yang responsif, padahal penulisan ke penyimpanan bersifat asynchronous dan membutuhkan waktu. Risikonya, jika <code>setBool</code> gagal, tampilan sudah berubah tetapi nilai di penyimpanan tidak ikut berubah. Pengguna tidak tahu penyimpanan gagal, dan ketika aplikasi dibuka ulang pilihannya kembali ke nilai lama sehingga tampilan dan data yang tersimpan tidak konsisten. Risiko ini dapat dikurangi dengan menangkap error lalu mengembalikan nilai lama atau menampilkan pesan.</p>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">3. Pada Bagian C, apa yang terjadi jika kolom note hanya ditambahkan di onCreate tanpa menaikkan _version? Mengapa tidak cukup meminta pengguna meng-uninstall aplikasi?</div>
+<p class="mb-0"><code>onCreate</code> hanya dijalankan ketika file database belum ada. Pada HP yang sudah memiliki <code>resepku.db</code> versi 1, <code>sqflite</code> membandingkan versi di file dengan <code>_version</code>. Jika <code>_version</code> tetap 1, keduanya sama sehingga <code>onCreate</code> maupun <code>onUpgrade</code> tidak dijalankan dan kolom <code>note</code> tidak pernah dibuat. Akibatnya menyimpan catatan gagal dengan <code>DatabaseException</code> “no such column: note”. Meminta pengguna meng-uninstall aplikasi bukan solusi karena meng-uninstall menghapus seluruh data di HP, termasuk semua favorit yang sudah dikumpulkan pengguna. Pada aplikasi sungguhan, pembaruan harus berjalan tanpa merugikan pengguna, dan itulah gunanya migrasi: <code>_version</code> dinaikkan dan <code>onUpgrade</code> menjalankan <code>ALTER TABLE ... ADD COLUMN</code> yang menambah kolom tanpa menghapus baris yang ada.</p>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">4. FavoriteProvider menerima FavoriteStore, bukan FavoriteDatabase secara langsung. Jelaskan keuntungannya dengan mengacu pada widget test di Langkah D.3.</div>
+<p class="mb-0">Karena <code>FavoriteProvider</code> hanya bergantung pada kontrak <code>FavoriteStore</code>, penyimpanan yang sebenarnya dapat diganti dari luar. Pada widget test di Langkah D.3, <code>buildApp</code> memberi provider sebuah <code>MemoryFavoriteStore</code> yang menyimpan data di memori, sehingga test tidak membutuhkan SQLite, plugin native, maupun HP atau emulator. Test menjadi cepat dan hasilnya pasti, dan data awal dapat diatur sesuai kebutuhan, misalnya <code>sampleFavorite(note: 'Tambah keju')</code> untuk menguji bahwa favorit dan catatan tersimpan tampil saat aplikasi dibuka. Pola ini sama dengan <code>RecipeService(client: ...)</code> pada Modul 8, di mana <code>http.Client</code> diganti <code>MockClient</code> saat pengujian.</p>
+</div>
+<div class="mvc-card">
+<div class="mvc-label">5. Skenario 7 tetap berjalan dalam mode pesawat. Bagian aplikasi mana yang tetap berfungsi tanpa internet, dan bagian mana yang tidak? Mengapa?</div>
+<p class="mb-0">Bagian yang tetap berfungsi adalah pengaturan dan favorit, karena keduanya disimpan lokal di HP: pengaturan di <code>SharedPreferencesAsync</code> dan favorit di database SQLite. Halaman Favorit, catatan pribadi, dan detail resep dari halaman Favorit tetap dapat dibuka karena seluruh resep (bahan dan langkah) tersimpan utuh sebagai JSON di kolom <code>data</code>. Bagian yang membutuhkan internet adalah yang berhubungan dengan server <code>dummyjson.com</code>: memuat daftar resep di Home, pencarian, serta menambah, mengubah, dan menghapus resep lewat API (Modul 8). Selain itu foto resep diambil lewat URL internet, sehingga foto dapat gagal tampil ketika tidak ada koneksi. Data teks dapat ditampilkan tanpa internet karena sudah tersimpan di HP, sedangkan data baru dan gambar masih harus diambil dari jaringan.</p>
+</div>
+</div>
+
+<!-- 6. Latihan -->
+<div class="content-card" id="latihan">
+<div class="section-heading">
+<span class="section-number">6</span> Latihan
+</div>
+<div class="rubric-title" id="rubrik-l1"><span>Latihan 1 — urutan favorit yang tersimpan</span><span class="rubric-pts">15 poin</span></div>
+<p>Pada halaman Favorit ditambahkan pilihan urutan “Terbaru disimpan” atau “Nama A–Z”, dan pilihan itu disimpan di <code>SettingsProvider</code> sehingga tetap diingat setelah aplikasi ditutup. Langkah-langkahnya sebagai berikut.</p>
+<ol type="a">
+<li>Enum dan key. Dibuat <code>enum FavoriteSort { newest, name }</code>, lalu <code>SettingsProvider</code> mendapat key <code>favorite_sort</code>, field <code>_favoriteSort</code> (bawaan <code>newest</code>), getter <code>favoriteSort</code>, dan setter <code>setFavoriteSort</code>.</li>
+<li>Penyimpanan sebagai String. Enum disimpan dengan <code>setString(keyFavoriteSort, value.name)</code>. Saat <code>load()</code>, nama dibaca kembali dan diubah menjadi enum dengan <code>FavoriteSort.values.asNameMap()[sortName] ?? FavoriteSort.newest</code>, sehingga nilai bawaan dipakai jika belum pernah disimpan.</li>
+<li>Menu urutan. Di AppBar halaman Favorit ditambahkan <code>PopupMenuButton&lt;FavoriteSort&gt;</code> dengan ikon <code>Icons.sort</code> dan dua pilihan. Urutan dilakukan pada <em>salinan</em> list (<code>[...favorite.items]</code>), bukan list milik provider: mode nama membandingkan <code>recipe.name</code> dalam huruf kecil, sedangkan mode terbaru membandingkan <code>savedAt</code> secara menurun. Kode halamannya ada pada Gambar 11.</li>
+</ol>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-16.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-16.png" alt="Gambar 20. Kode lib/providers/settings_provider.dart dengan enum FavoriteSort (versi akhir)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 20. Kode lib/providers/settings_provider.dart dengan enum FavoriteSort (versi akhir) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<p><strong>Hasil pengujian.</strong> Pilihan “Nama A–Z” mengurutkan favorit berdasarkan abjad: Chocolate Chip Cookies, Mango Salsa Chicken, lalu Vegetarian Stir-Fry (Gambar 21). Pilihan “Terbaru disimpan” menempatkan favorit yang paling akhir ditandai di atas (Gambar 22). Footer NIM dan nama tampil pada kedua screenshot.</p>
+<div class="shot-row">
+<figure class="screenshot">
+<a href="./images/appmob9-9.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-9.jpeg" alt="Gambar 21. Latihan 1: urutan Nama A–Z" class="ph" loading="lazy"></a>
+<figcaption>Gambar 21. Latihan 1: urutan Nama A–Z <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/appmob9-10.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-10.jpeg" alt="Gambar 22. Latihan 1: urutan Terbaru disimpan" class="ph" loading="lazy"></a>
+<figcaption>Gambar 22. Latihan 1: urutan Terbaru disimpan <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="rubric-title" id="rubrik-l2"><span>Latihan 2 — hapus semua favorit</span><span class="rubric-pts">15 poin</span></div>
+<p>Pada halaman Pengaturan ditambahkan <code>ListTile</code> “Hapus semua favorit” yang menampilkan jumlah favorit tersimpan. Langkah-langkahnya sebagai berikut.</p>
+<ol type="a">
+<li>Operasi <code>deleteAll()</code>. Method ini ditambahkan pada kontrak <code>FavoriteStore</code>, pada <code>FavoriteDatabase</code> (<code>db.delete(_table)</code> tanpa <code>where</code> sehingga seluruh baris terhapus), dan pada <code>MemoryFavoriteStore</code> (<code>_rows.clear()</code>). Pada <code>FavoriteProvider</code> ditambahkan <code>clear()</code> yang mengosongkan memori, memanggil <code>notifyListeners()</code>, lalu memanggil <code>_store.deleteAll()</code> (lihat Gambar 5, Gambar 6, dan Gambar 15).</li>
+<li>Tile di Pengaturan. Subtitle menampilkan <code>'${favorite.count} favorit tersimpan'</code>, dan tile dinonaktifkan (<code>enabled: favorite.count &gt; 0</code>) bila tidak ada favorit.</li>
+<li>Konfirmasi dan SnackBar. <code>_confirmDeleteAll</code> menampilkan <code>AlertDialog</code> “Hapus semua favorit?” dengan tombol Batal dan Hapus. <code>ScaffoldMessenger</code> diambil sebelum <code>await</code>, dan <code>context.mounted</code> diperiksa setelah setiap <code>await</code>. Jika dibatalkan (<code>confirmed != true</code>) atau halaman sudah ditutup, fungsi berhenti; jika tidak, <code>favorite.clear()</code> dipanggil lalu SnackBar “Semua favorit dihapus” ditampilkan.</li>
+</ol>
+<figure class="screenshot">
+<div class="shot-frame"><a href="./images/appmob9-18.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-18.png" alt="Gambar 23. Kode lib/pages/settings_page.dart dengan tile Hapus semua favorit (versi akhir)" class="tall" loading="lazy"></a></div>
+<figcaption>Gambar 23. Kode lib/pages/settings_page.dart dengan tile Hapus semua favorit (versi akhir) <span class="zoom-hint">(geser untuk melihat seluruh kode · klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<p><strong>Hasil pengujian.</strong> Dengan tiga favorit tersimpan, dialog konfirmasi menyebut “3 resep favorit beserta catatannya akan dihapus” (Gambar 24). Setelah tombol Hapus ditekan, SnackBar “Semua favorit dihapus” tampil dan tile berubah menjadi nonaktif dengan subtitle “0 favorit tersimpan” (Gambar 25).</p>
+<div class="shot-row">
+<figure class="screenshot">
+<a href="./images/appmob9-11.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-11.jpeg" alt="Gambar 24. Latihan 2: dialog konfirmasi Hapus semua favorit" class="ph" loading="lazy"></a>
+<figcaption>Gambar 24. Latihan 2: dialog konfirmasi Hapus semua favorit <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/appmob9-12.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-12.jpeg" alt="Gambar 25. Latihan 2: SnackBar Semua favorit dihapus dan tile berubah nonaktif" class="ph" loading="lazy"></a>
+<figcaption>Gambar 25. Latihan 2: SnackBar Semua favorit dihapus dan tile berubah nonaktif <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<div class="rubric-title" id="rubrik-l3"><span>Latihan 3 (Bonus) — migrasi ke versi 3</span><span class="rubric-pts bonus">bonus · +5 poin</span></div>
+<p>Latihan bonus ini menambah kolom <code>cooked_count</code> (berapa kali resep sudah dimasak) dan tombol “Sudah dimasak” di halaman Favorit, sekaligus melatih migrasi database sekali lagi. Langkah-langkahnya sebagai berikut.</p>
+<ol type="a">
+<li>Migrasi ke versi 3. <code>_version</code> dinaikkan menjadi 3. Pada <code>_onUpgrade</code> ditambahkan <code>if (oldVersion &lt; 3)</code> yang menjalankan <code>ALTER TABLE favorites ADD COLUMN cooked_count INTEGER NOT NULL DEFAULT 0</code>, dan <code>CREATE TABLE</code> pada <code>onCreate</code> ikut diperbarui. Pengecekan ditulis dengan <code>if</code> berurutan, sehingga HP yang masih versi 1 menjalankan langkah versi 2 lalu versi 3 (Gambar 5).</li>
+<li>Model. <code>Favorite</code> mendapat field <code>cookedCount</code> (bawaan 0), <code>copyWith</code> menerima <code>cookedCount</code>, dan <code>toMap</code> serta <code>fromMap</code> memuat kolom <code>cooked_count</code> dengan <code>?? 0</code> pada pembacaan (Gambar 10).</li>
+<li>Operasi <code>incrementCooked(int id)</code>. Pada <code>FavoriteDatabase</code> operasi ini memakai <code>db.rawUpdate('UPDATE favorites SET cooked_count = cooked_count + 1 WHERE id = ?', [id])</code> sehingga penambahan dilakukan langsung di SQL. Operasi yang sama ditambahkan pada kontrak <code>FavoriteStore</code>, <code>MemoryFavoriteStore</code>, dan <code>FavoriteProvider</code> (memori diubah lebih dulu, lalu database).</li>
+<li>Tampilan. Subtitle favorit menampilkan catatan dan baris “Dimasak N kali”, dan sebuah ikon <code>check_circle_outline</code> dengan tooltip “Sudah dimasak” memanggil <code>incrementCooked</code> (Gambar 11).</li>
+<li>Pengujian otomatis. Ditambahkan test migrasi versi 2 ke 3 yang memeriksa kolom <code>cooked_count</code> bernilai 0 dan catatan lama tetap ada, bersama pengujian untuk fitur baru ini. Jumlah pengujian bertambah dari 16 menjadi 20 dan seluruhnya lulus (Gambar 28).</li>
+</ol>
+<p><strong>Hasil pengujian.</strong> Aplikasi dijalankan ulang tanpa uninstall. Favorit yang tersimpan tampil dengan “Dimasak 0 kali”, yaitu nilai bawaan kolom baru (Gambar 26). Setelah tombol “Sudah dimasak” ditekan dua kali pada Vegetarian Stir-Fry, jumlahnya menjadi “Dimasak 2 kali” (Gambar 27). Footer NIM dan nama tampil pada kedua screenshot.</p>
+<div class="shot-row">
+<figure class="screenshot">
+<a href="./images/appmob9-13.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-13.jpeg" alt="Gambar 26. Latihan 3: favorit tampil dengan Dimasak 0 kali setelah migrasi ke versi 3" class="ph" loading="lazy"></a>
+<figcaption>Gambar 26. Latihan 3: favorit tampil dengan Dimasak 0 kali setelah migrasi ke versi 3 <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+<figure class="screenshot">
+<a href="./images/appmob9-14.jpeg" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-14.jpeg" alt="Gambar 27. Latihan 3: jumlah dimasak bertambah menjadi 2 kali" class="ph" loading="lazy"></a>
+<figcaption>Gambar 27. Latihan 3: jumlah dimasak bertambah menjadi 2 kali <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+<figure class="screenshot">
+<a href="./images/appmob9-15.png" target="_blank" rel="noopener" title="Klik untuk memperbesar"><img src="./images/appmob9-15.png" alt="Gambar 28. Hasil flutter test akhir: 20 pengujian lulus (terlihat test migrasi versi 2 ke 3)" class="fit" loading="lazy"></a>
+<figcaption>Gambar 28. Hasil flutter test akhir: 20 pengujian lulus (terlihat test migrasi versi 2 ke 3) <span class="zoom-hint">(klik gambar untuk memperbesar)</span></figcaption>
+</figure>
+</div>
+
+<!-- 7. Kesimpulan -->
+<div class="content-card" id="kesimpulan">
+<div class="section-heading">
+<span class="section-number">7</span> Kesimpulan
+</div>
+<div class="conclusion-box">
+<p>Dari praktikum ini saya menyimpulkan bahwa jenis data menentukan tempat penyimpanannya. Pengaturan kecil seperti mode gelap, tampilan grid, dan urutan favorit cukup disimpan dengan <code>SharedPreferencesAsync</code>, sedangkan resep favorit beserta catatannya lebih tepat di SQLite karena strukturnya lebih besar dan membutuhkan operasi Create, Read, Update, dan Delete. Provider menyimpan salinan data di memori agar widget dapat membacanya tanpa <code>await</code>, lalu menulis perubahan ke penyimpanan; tampilan diperbarui lebih dulu lewat <code>notifyListeners()</code>, dengan konsekuensi bahwa kegagalan menulis perlu dipikirkan.</p>
+<p class="mb-0">Saya juga memahami bahwa perubahan struktur tabel pada aplikasi yang sudah terpasang harus dilakukan lewat migrasi: <code>_version</code> dinaikkan dan <code>onUpgrade</code> menjalankan <code>ALTER TABLE</code> dengan pengecekan <code>if (oldVersion &lt; n)</code> berurutan, sehingga data pengguna tetap aman dan tidak perlu meng-uninstall aplikasi. Dengan memisahkan penyimpanan ke kontrak <code>FavoriteStore</code>, kode penyimpanan dapat diuji tanpa emulator memakai <code>MemoryFavoriteStore</code>, SharedPreferences di memori, dan <code>sqflite_common_ffi</code>. Dengan begitu pertanyaan di awal modul terjawab: pengaturan dan favorit ResepKu kini tetap ada walaupun aplikasi ditutup, dan fitur catatan pribadi serta jumlah dimasak ditambahkan tanpa menghapus favorit yang sudah tersimpan.</p>
+</div>
+</div>
+
+
+            <!-- BACK BUTTON -->
+            <div class="text-center mt-2 mb-4">
+                <a href="portfolio.html" class="btn back-btn">← Kembali ke Portfolio</a>
+            </div>
+
+        </div><!-- end col -->
+    </div><!-- end row -->
+</div><!-- end container -->
+
+<!-- FOOTER -->
+<footer class="bg-dark text-light pt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <h5 class="fw-bold">sasyazmr</h5>
+                <p>Website Portofolio.</p>
+            </div>
+            <div class="col-md-6 mb-3">
+                <h5 class="fw-bold">Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="index.html" class="text-light text-decoration-none">Home</a></li>
+                    <li><a href="about.html" class="text-light text-decoration-none">About</a></li>
+                    <li><a href="portfolio.html" class="text-light text-decoration-none">Portfolio</a></li>
+                    <li><a href="contact.html" class="text-light text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center pb-3">
+            <a href="https://www.instagram.com/sasyaaazmr/" class="text-light text-decoration-none me-3">Instagram</a>
+            <p class="mb-0">&copy; 2025 Sasya Zamora</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Smooth scroll for TOC -->
+<script>
+    document.querySelectorAll('.toc-list a, .rubric-nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 85, behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
