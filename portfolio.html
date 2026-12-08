@@ -14,6 +14,18 @@
             object-fit: cover;
             border-radius: 5px 5px 0 0;
         }
+
+        /* ===== Organisasi & Kepanitiaan ===== */
+        .org-card .card { border-top: 3px solid #6c9bd1; }
+        .org-card .card-img-top { object-position: center 30%; }
+        .org-sub { font-size: 0.8rem; color: #6c757d; margin-left: 4px; }
+        .badge-org { color: #000; }
+        .badge-organisasi { background-color: #a9c8ec; }
+        .badge-kepanitiaan { background-color: #a8dcc0; }
+        .badge-konferensi { background-color: #f3d58b; }
+        .badge-pengabdian { background-color: #d6bdf0; }
+        .org-slide { max-height: 60vh; object-fit: contain; background: #f1f3f5; border-radius: 6px; }
+        .modal .carousel-control-prev-icon, .modal .carousel-control-next-icon { filter: invert(1) grayscale(1) drop-shadow(0 0 2px rgba(255,255,255,.9)); }
     </style>
 </head>
 <body>
@@ -49,6 +61,7 @@
         <li class="nav-item"><button class="nav-link" data-category="app">App</button></li>
         <li class="nav-item"><button class="nav-link" data-category="design">Design</button></li>
         <li class="nav-item"><button class="nav-link" data-category="cte">Report</button></li>
+        <li class="nav-item"><button class="nav-link" data-category="org">Organisasi &amp; Kepanitiaan</button></li>
     </ul>
 
     <div class="row g-4">
@@ -418,6 +431,198 @@
                 </div>
             </div>
         </div>
+
+        <!-- ORG 1 - Delegasi Mahasiswa ISITDI 2026 -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.isitdi.jpeg" class="card-img-top" alt="Delegasi Mahasiswa ISITDI 2026" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Delegasi Mahasiswa ISITDI 2026</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-konferensi">Konferensi</span>
+                        <span class="org-sub">Delegasi Mahasiswa · 2026</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Mewakili mahasiswa Departemen Informatika Universitas Andalas pada International Symposium on Information Technology and Digital Innovations (ISITDI), konferensi internasional di bidang teknologi informasi dan inovasi digital.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org1">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 2 - Bendahara Umum HMIF Unand -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.hima2.jpeg" class="card-img-top" alt="Bendahara Umum HMIF Unand" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Bendahara Umum HMIF Unand</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-organisasi">Organisasi</span>
+                        <span class="org-sub">Bendahara Umum · 2024/2025</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Mengelola keuangan himpunan, mulai dari penganggaran, pencatatan kas, hingga pelaporan dana untuk mendukung program kerja Himpunan Mahasiswa Informatika.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org2">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 3 - Staf Ahli Audkes BEM KM FTI -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.audkes.jpeg" class="card-img-top" alt="Staf Ahli Audkes BEM KM FTI" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Staf Ahli Audkes BEM KM FTI</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-organisasi">Organisasi</span>
+                        <span class="org-sub">Staf Ahli · 2025</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Staf ahli Biro Audit Internal dan Kesekretariatan (Audkes) BEM KM FTI, mendukung ketertiban administrasi dan evaluasi internal kabinet.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org3">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 4 - Staf Ahli Internal BEM KM FTI -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.internal.jpeg" class="card-img-top" alt="Staf Ahli Internal BEM KM FTI" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Staf Ahli Internal BEM KM FTI</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-organisasi">Organisasi</span>
+                        <span class="org-sub">Staf Ahli · 2026</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Staf ahli Divisi Internal BEM KM FTI Universitas Andalas yang mendukung program kerja internal kabinet, termasuk Sapa Ormawa.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org4">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 5 - Koordinator Kestari Bakti FTI 2026 -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.baktikes3.jpeg" class="card-img-top" alt="Koordinator Kestari Bakti FTI 2026" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Koordinator Kestari Bakti FTI 2026</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-kepanitiaan">Kepanitiaan</span>
+                        <span class="org-sub">Koordinator Kestari (Kesekretariatan) · 2026</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Memimpin divisi Kesekretariatan (Kestari) pada kepanitiaan Bakti Fakultas Teknologi Informasi 2026, mengoordinasikan administrasi dan surat-menyurat kepanitiaan.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org5">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 6 - MC Pelantikan Panitia Bakti &amp; LKMM-TD 2026 -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.pelbakti2.jpeg" class="card-img-top" alt="MC Pelantikan Panitia Bakti &amp; LKMM-TD 2026" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">MC Pelantikan Panitia Bakti &amp; LKMM-TD 2026</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-kepanitiaan">Kepanitiaan</span>
+                        <span class="org-sub">Master of Ceremony (MC) · 2026</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Bertugas sebagai pembawa acara (MC) pada pelantikan panitia Bakti dan LKMM-TD 2026, memandu rangkaian acara dari awal hingga akhir.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org6">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 7 - Anggota Kestari &amp; Mentor LKMM-TD 2025 -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.lkmm3.jpeg" class="card-img-top" alt="Anggota Kestari &amp; Mentor LKMM-TD 2025" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Anggota Kestari &amp; Mentor LKMM-TD 2025</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-kepanitiaan">Kepanitiaan</span>
+                        <span class="org-sub">Anggota Divisi Kestari &amp; Mentor · 2025</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Anggota Divisi Kesekretariatan sekaligus mentor pada LKMM-TD 2025, pelatihan dasar kepemimpinan dan manajemen organisasi bagi mahasiswa.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org7">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 8 - Panitia Acara Bakti Informatika 2025 -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.baktiinfor.jpeg" class="card-img-top" alt="Panitia Acara Bakti Informatika 2025" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Panitia Acara Bakti Informatika 2025</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-kepanitiaan">Kepanitiaan</span>
+                        <span class="org-sub">Panitia Acara · 2025</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Terlibat sebagai panitia acara pada kegiatan Bakti Departemen Informatika 2025, membantu perencanaan dan pelaksanaan rangkaian kegiatan.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org8">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 9 - Staf Acara Festika 2025 -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.festika1.jpeg" class="card-img-top" alt="Staf Acara Festika 2025" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Staf Acara Festika 2025</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-kepanitiaan">Kepanitiaan</span>
+                        <span class="org-sub">Staf Acara · 2025</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Staf divisi acara pada Festival Informatika (Festika) 2025, berperan dalam penyusunan dan pelaksanaan rangkaian acara festival.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org9">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 10 - Wakil Koordinator Tryout SCEF -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.scef1.jpeg" class="card-img-top" alt="Wakil Koordinator Tryout SCEF" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Wakil Koordinator Tryout SCEF</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-kepanitiaan">Kepanitiaan</span>
+                        <span class="org-sub">Wakil Koordinator 1, Divisi Tryout</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Wakil Koordinator 1 Divisi Tryout pada Solok Campus Education Festival (SCEF), program unggulan Aliansi Mahasiswa Solok se-Indonesia.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org10">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 11 - PKM: Aplikasi E-KPI untuk BAZNAS Kota Padang -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.pengabdian1b.jpeg" class="card-img-top" alt="PKM: Aplikasi E-KPI untuk BAZNAS Kota Padang" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">PKM: Aplikasi E-KPI untuk BAZNAS Kota Padang</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-pengabdian">Pengabdian</span>
+                        <span class="org-sub">Tim Pengabdian bersama Dosen · 2025</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Pengabdian kepada masyarakat bersama dosen Departemen Informatika: penerapan aplikasi E-KPI berbasis model Decision Support System (DSS) untuk mengukur kinerja pegawai BAZNAS Kota Padang.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org11">Detail</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORG 12 - MC Acara Organisasi BEM -->
+        <div class="col-md-4 portfolio-item org-card" data-category="org">
+            <div class="card shadow-sm h-100">
+                <img src="images/pengalaman.mc1.jpeg" class="card-img-top" alt="MC Acara Organisasi BEM" loading="lazy">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">MC Acara Organisasi BEM</h5>
+                    <div class="mb-2">
+                        <span class="badge badge-org badge-organisasi">Organisasi</span>
+                        <span class="org-sub">Master of Ceremony (MC)</span>
+                    </div>
+                    <p class="card-text flex-grow-1">Beberapa kali dipercaya menjadi MC pada acara organisasi BEM, salah satunya program kerja Divisi Internal bernama Sapa Ormawa.</p>
+                    <button class="btn btn-sm btn-dark mt-2" data-bs-toggle="modal" data-bs-target="#modal-org12">Detail</button>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -514,6 +719,292 @@
         <div class="modal-body">
             <img src="images/project6.jpeg" class="img-fluid mb-3">
             <p>Flyer ini dibuat sebagai media publikasi kegiatan Pengabdian Masyarakat.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODALS ORGANISASI & KEPANITIAAN ================= -->
+<!-- MODAL ORG 1 -->
+<div class="modal fade" id="modal-org1" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Delegasi Mahasiswa ISITDI 2026</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <img src="images/pengalaman.isitdi.jpeg" class="d-block w-100 org-slide mb-3" alt="Delegasi Mahasiswa ISITDI 2026" loading="lazy">
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Delegasi Mahasiswa</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Departemen Informatika, Universitas Andalas</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2026</dd></dl>
+            <p class="mb-0">Berkesempatan menjadi perwakilan mahasiswa Departemen Informatika Universitas Andalas dalam International Symposium on Information Technology and Digital Innovations (ISITDI). Konferensi internasional ini mempertemukan akademisi, peneliti, dan praktisi untuk membahas perkembangan teknologi informasi serta inovasi digital, sehingga menjadi ruang belajar untuk memperluas wawasan dan jejaring.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 2 -->
+<div class="modal fade" id="modal-org2" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Bendahara Umum HMIF Unand</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <div id="car-org2" class="carousel slide mb-3" data-bs-ride="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="images/pengalaman.hima2.jpeg" class="d-block w-100 org-slide" alt="Bendahara Umum HMIF Unand - foto 1" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.hima1.jpeg" class="d-block w-100 org-slide" alt="Bendahara Umum HMIF Unand - foto 2" loading="lazy">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#car-org2" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Sebelumnya</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#car-org2" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Berikutnya</span></button>
+            </div>
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Bendahara Umum</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Himpunan Mahasiswa Informatika (HMIF) Universitas Andalas · Kabinet Akasia Pradipta</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2024/2025</dd></dl>
+            <p class="mb-0">Menjabat sebagai Bendahara Umum Himpunan Mahasiswa Informatika (HMIF) Universitas Andalas pada Kabinet Akasia Pradipta periode 2024/2025. Bertanggung jawab atas pengelolaan keuangan himpunan secara transparan dan akuntabel, meliputi penyusunan anggaran, pencatatan pemasukan dan pengeluaran, serta pelaporan keuangan untuk mendukung jalannya seluruh program kerja.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 3 -->
+<div class="modal fade" id="modal-org3" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Staf Ahli Audkes BEM KM FTI</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <img src="images/pengalaman.audkes.jpeg" class="d-block w-100 org-slide mb-3" alt="Staf Ahli Audkes BEM KM FTI" loading="lazy">
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Staf Ahli</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">BEM KM Fakultas Teknologi Informasi Universitas Andalas · Kabinet Nexus Inspirasi · Biro Audit Internal &amp; Kesekretariatan (Audkes)</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2025</dd></dl>
+            <p class="mb-0">Bergabung sebagai Staf Ahli di Biro Audit Internal dan Kesekretariatan (Audkes) BEM KM Fakultas Teknologi Informasi Universitas Andalas pada Kabinet Nexus Inspirasi tahun 2025. Biro ini berperan menjaga ketertiban administrasi serta melakukan evaluasi internal agar program kerja kabinet berjalan tertib dan akuntabel.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 4 -->
+<div class="modal fade" id="modal-org4" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Staf Ahli Internal BEM KM FTI</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <img src="images/pengalaman.internal.jpeg" class="d-block w-100 org-slide mb-3" alt="Staf Ahli Internal BEM KM FTI" loading="lazy">
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Staf Ahli</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">BEM KM Fakultas Teknologi Informasi Universitas Andalas · Kabinet Vismayakriya · Divisi Internal</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2026</dd></dl>
+            <p class="mb-0">Menjabat sebagai Staf Ahli Divisi Internal BEM KM Fakultas Teknologi Informasi Universitas Andalas pada Kabinet Vismayakriya tahun 2026. Terlibat dalam pelaksanaan program kerja internal kabinet, salah satunya Sapa Ormawa.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 5 -->
+<div class="modal fade" id="modal-org5" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Koordinator Kestari Bakti FTI 2026</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <div id="car-org5" class="carousel slide mb-3" data-bs-ride="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="images/pengalaman.baktikes3.jpeg" class="d-block w-100 org-slide" alt="Koordinator Kestari Bakti FTI 2026 - foto 1" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.baktikes4.jpeg" class="d-block w-100 org-slide" alt="Koordinator Kestari Bakti FTI 2026 - foto 2" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.baktikes1.jpeg" class="d-block w-100 org-slide" alt="Koordinator Kestari Bakti FTI 2026 - foto 3" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.baktikes2.jpeg" class="d-block w-100 org-slide" alt="Koordinator Kestari Bakti FTI 2026 - foto 4" loading="lazy">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#car-org5" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Sebelumnya</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#car-org5" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Berikutnya</span></button>
+            </div>
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Koordinator Kestari (Kesekretariatan)</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Panitia Bakti Fakultas Teknologi Informasi</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2026</dd></dl>
+            <p class="mb-0">Dipercaya sebagai Koordinator Divisi Kesekretariatan (Kestari) pada kepanitiaan Bakti Fakultas Teknologi Informasi 2026. Bertugas memimpin dan mengoordinasikan anggota divisi dalam mengelola administrasi serta surat-menyurat agar seluruh rangkaian kegiatan berjalan tertib dan terdokumentasi dengan baik.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 6 -->
+<div class="modal fade" id="modal-org6" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">MC Pelantikan Panitia Bakti &amp; LKMM-TD 2026</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <div id="car-org6" class="carousel slide mb-3" data-bs-ride="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="images/pengalaman.pelbakti2.jpeg" class="d-block w-100 org-slide" alt="MC Pelantikan Panitia Bakti &amp; LKMM-TD 2026 - foto 1" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.pelbakti1.jpeg" class="d-block w-100 org-slide" alt="MC Pelantikan Panitia Bakti &amp; LKMM-TD 2026 - foto 2" loading="lazy">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#car-org6" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Sebelumnya</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#car-org6" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Berikutnya</span></button>
+            </div>
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Master of Ceremony (MC)</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Pelantikan Panitia Bakti dan LKMM-TD</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2026</dd></dl>
+            <p class="mb-0">Dipercaya menjadi Master of Ceremony (MC) pada acara pelantikan panitia Bakti dan LKMM-TD 2026. Bertanggung jawab memandu jalannya acara dari pembukaan hingga penutupan agar setiap rangkaian berjalan lancar dan sesuai rundown.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 7 -->
+<div class="modal fade" id="modal-org7" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Anggota Kestari &amp; Mentor LKMM-TD 2025</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <div id="car-org7" class="carousel slide mb-3" data-bs-ride="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="images/pengalaman.lkmm3.jpeg" class="d-block w-100 org-slide" alt="Anggota Kestari &amp; Mentor LKMM-TD 2025 - foto 1" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.lkmm2.jpeg" class="d-block w-100 org-slide" alt="Anggota Kestari &amp; Mentor LKMM-TD 2025 - foto 2" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.lkmm1.jpeg" class="d-block w-100 org-slide" alt="Anggota Kestari &amp; Mentor LKMM-TD 2025 - foto 3" loading="lazy">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#car-org7" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Sebelumnya</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#car-org7" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Berikutnya</span></button>
+            </div>
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Anggota Divisi Kestari &amp; Mentor</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Latihan Kepemimpinan Manajemen Mahasiswa Tingkat Dasar (LKMM-TD)</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2025</dd></dl>
+            <p class="mb-0">Terlibat dalam kepanitiaan Latihan Kepemimpinan Manajemen Mahasiswa Tingkat Dasar (LKMM-TD) 2025 sebagai anggota Divisi Kesekretariatan (Kestari). Selain mendukung kebutuhan administrasi kepanitiaan, juga mengemban peran sebagai mentor yang mendampingi peserta selama proses pelatihan.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 8 -->
+<div class="modal fade" id="modal-org8" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Panitia Acara Bakti Informatika 2025</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <img src="images/pengalaman.baktiinfor.jpeg" class="d-block w-100 org-slide mb-3" alt="Panitia Acara Bakti Informatika 2025" loading="lazy">
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Panitia Acara</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Bakti Departemen Informatika</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2025</dd></dl>
+            <p class="mb-0">Berkontribusi sebagai panitia acara pada kegiatan Bakti Departemen Informatika 2025. Terlibat dalam perencanaan serta pelaksanaan rangkaian kegiatan agar acara berjalan sesuai rencana.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 9 -->
+<div class="modal fade" id="modal-org9" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Staf Acara Festika 2025</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <img src="images/pengalaman.festika1.jpeg" class="d-block w-100 org-slide mb-3" alt="Staf Acara Festika 2025" loading="lazy">
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Staf Acara</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Festival Informatika (Festika)</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2025</dd></dl>
+            <p class="mb-0">Bergabung sebagai Staf Acara dalam kepanitiaan Festival Informatika (Festika) 2025. Terlibat dalam penyusunan serta pelaksanaan rangkaian acara festival yang diselenggarakan untuk mahasiswa Informatika.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 10 -->
+<div class="modal fade" id="modal-org10" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Wakil Koordinator Tryout SCEF</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <div id="car-org10" class="carousel slide mb-3" data-bs-ride="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="images/pengalaman.scef1.jpeg" class="d-block w-100 org-slide" alt="Wakil Koordinator Tryout SCEF - foto 1" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.scef2.jpeg" class="d-block w-100 org-slide" alt="Wakil Koordinator Tryout SCEF - foto 2" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.scef3.jpeg" class="d-block w-100 org-slide" alt="Wakil Koordinator Tryout SCEF - foto 3" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.scef4.jpeg" class="d-block w-100 org-slide" alt="Wakil Koordinator Tryout SCEF - foto 4" loading="lazy">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#car-org10" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Sebelumnya</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#car-org10" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Berikutnya</span></button>
+            </div>
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Wakil Koordinator 1, Divisi Tryout</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Solok Campus Education Festival (SCEF) · Aliansi Mahasiswa Solok se-Indonesia</dd></dl>
+            <p class="mb-0">Menjabat sebagai Wakil Koordinator 1 Divisi Tryout pada Solok Campus Education Festival (SCEF), program unggulan Aliansi Mahasiswa Solok se-Indonesia. Membantu koordinator dalam mengelola divisi dan menyiapkan pelaksanaan tryout bagi para peserta.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 11 -->
+<div class="modal fade" id="modal-org11" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">PKM: Aplikasi E-KPI untuk BAZNAS Kota Padang</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <div id="car-org11" class="carousel slide mb-3" data-bs-ride="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="images/pengalaman.pengabdian1b.jpeg" class="d-block w-100 org-slide" alt="PKM: Aplikasi E-KPI untuk BAZNAS Kota Padang - foto 1" loading="lazy">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="images/pengalaman.pengabdian1a.jpeg" class="d-block w-100 org-slide" alt="PKM: Aplikasi E-KPI untuk BAZNAS Kota Padang - foto 2" loading="lazy">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#car-org11" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Sebelumnya</span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#car-org11" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Berikutnya</span></button>
+            </div>
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Tim Pengabdian bersama Dosen</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">Departemen Informatika, Fakultas Teknologi Informasi, Universitas Andalas</dd><dt class="col-sm-3">Periode</dt><dd class="col-sm-9">2025</dd></dl>
+            <p class="mb-0">Pengabdian kepada Masyarakat (PKM) bersama dosen Departemen Informatika Fakultas Teknologi Informasi Universitas Andalas dengan judul &quot;Penerapan Aplikasi E-KPI Berbasis Model DSS untuk Mengukur Kinerja Pegawai BAZNAS Kota Padang&quot;. Kegiatan ini menerapkan aplikasi E-KPI yang memanfaatkan model Decision Support System (DSS) agar penilaian kinerja pegawai menjadi lebih terukur dan berbasis data.</p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORG 12 -->
+<div class="modal fade" id="modal-org12" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">MC Acara Organisasi BEM</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+            <img src="images/pengalaman.mc1.jpeg" class="d-block w-100 org-slide mb-3" alt="MC Acara Organisasi BEM" loading="lazy">
+            <dl class="row mb-3"><dt class="col-sm-3">Jabatan</dt><dd class="col-sm-9">Master of Ceremony (MC)</dd><dt class="col-sm-3">Organisasi / Acara</dt><dd class="col-sm-9">BEM KM Fakultas Teknologi Informasi Universitas Andalas</dd></dl>
+            <p class="mb-0">Dipercaya beberapa kali menjadi Master of Ceremony (MC) pada acara-acara organisasi BEM, salah satunya program kerja Divisi Internal bernama Sapa Ormawa.</p>
         </div>
     </div>
   </div>
